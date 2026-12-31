@@ -1,0 +1,53 @@
+<!-- 趣味 Loading 组件 —— 食记 · 治愈系等待动画 -->
+<view class="loading-overlay" wx:if="{{isLoading}}" catchtouchmove="preventMove">
+ <!-- 毛玻璃半透明遮罩 -->
+ <view class="loading-bg"></view>
+
+ <!-- 核心动画区 -->
+ <view class="loading-content">
+
+ <!-- 上区域：小锅咕嘟咕嘟 -->
+ <view class="pot-area">
+ <!-- 锅盖（上下震动） -->
+ <view class="pot-lid">
+ <view class="lid-handle"></view>
+ </view>
+ <!-- 锅体 -->
+ <view class="pot-body">
+ <view class="pot-water"></view>
+ <!-- 3 个气泡依次向上飘 -->
+ <view class="bubble b1"></view>
+ <view class="bubble b2"></view>
+ <view class="bubble b3"></view>
+ <!-- 水蒸气 -->
+ <view class="steam s1"></view>
+ <view class="steam s2"></view>
+ <view class="steam s3"></view>
+ </view>
+ </view>
+
+ <!-- 中区域：小番茄 & 小鸡蛋交替弹跳 -->
+ <view class="bounce-area">
+ <!-- 左：小番茄 -->
+ <view class="food-item tomato-wrapper">
+ <view class="food tomato">
+ <view class="tomato-leaf"></view>
+ </view>
+ </view>
+ <!-- 右：小鸡蛋 -->
+ <view class="food-item egg-wrapper">
+ <view class="food egg">
+ <view class="egg-eye eye-left"></view>
+ <view class="egg-eye eye-right"></view>
+ <view class="egg-mouth"></view>
+ </view>
+ </view>
+ </view>
+
+ <!-- 下区域：趣味文案 -->
+ <view class="text-area">
+ <text class="loading-text">{{currentText}}</text>
+ </view>
+
+ </view>
+</view>

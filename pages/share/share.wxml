@@ -1,0 +1,22 @@
+<include src="../journal.wxml" />
+<canvas type="2d" id="poster" class="drawing-board"></canvas>
+<view class="share-sheet">
+  <view class="card-area">
+    <image wx:if="{{file}}" src="{{file}}" mode="widthFix" class="card-image" style="height: {{height}}rpx" aria-label="{{name}}美食分享卡" />
+    <view wx:elif="{{error}}" class="card-error">
+      <view>{{error}}</view>
+      <button class="pill" bindtap="goBack">返回</button>
+    </view>
+    <view wx:else class="row meta"><view class="note-star"></view>正在制作分享卡…</view>
+  </view>
+  <view class="card-actions" wx:if="{{file}}">
+    <button wx:if="{{recipeLabel}}" class="card-action" bindtap="toggleRecipe" disabled="{{busy}}">
+      <view class="round recipe-round {{withRecipe ? 'included' : ''}}"><image class="icon" src="/images/book.svg" /></view>
+      {{withRecipe ? '只留贴纸' : recipeLabel}}
+    </button>
+    <button class="card-action" bindtap="saveCard" disabled="{{busy}}">
+      <view class="round"><image class="icon" src="/images/download.svg" /></view>
+      {{saving ? '保存中…' : '保存图片'}}
+    </button>
+  </view>
+</view>

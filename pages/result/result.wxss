@@ -1,0 +1,66 @@
+.dish-cover { position: relative; text-align: center; padding-top: 26rpx; }
+.card-link {
+  position: absolute; right: 0; top: 20rpx;
+  padding: 18rpx 16rpx; border-radius: 48rpx; background: #fff;
+  box-shadow: 0 4rpx 14rpx rgba(64, 46, 14, .06); font-size: 26rpx;
+}
+.card-link .tiny { margin-right: 8rpx; }
+.dish-art, .saved-photo { width: 318rpx; height: 318rpx; margin: 18rpx auto 42rpx; }
+.snapshot { width: 320rpx; height: 268rpx; transform: rotate(-5deg); margin: 0 auto 30rpx; }
+.snapshot { border: 12rpx solid #fff; border-radius: 76rpx; }
+.byline { margin-top: 10rpx; font-size: 28rpx; color: #7f6d5e; }
+.facts { justify-content: space-evenly; margin: 40rpx 0; }
+.fact { flex: 1; text-align: center; overflow-wrap: anywhere; }
+.fact + .fact { border-left: 2rpx solid #e3dcd3; }
+.fact .number { margin-top: 6rpx; font-size: 30rpx; }
+.recipe-paper { padding: 38rpx; }
+.recipe-paper .dish { margin-bottom: 20rpx; }
+.prose { font-size: 30rpx; line-height: 2; letter-spacing: .055em; color: #786a62; overflow-wrap: anywhere; white-space: pre-wrap; }
+.prep-head { margin-bottom: 14rpx; }
+.prep-head .dish { margin-bottom: 0; }
+.servings { background: #f7f1e6; border-radius: 48rpx; }
+.servings button { padding: 20rpx; border-radius: 50%; }
+.servings button[disabled] { opacity: .28; background: transparent; }
+.servings .tiny { display: block; }
+.servings .number { font-size: 28rpx; min-width: 95rpx; text-align: center; }
+.supply { padding: 12rpx 0; font-size: 32rpx; }
+.stock-notes { margin-top: 20rpx; padding: 16rpx 22rpx; border-radius: 18rpx; background: #fbf2e5; color: #80502d; font-size: 27rpx; line-height: 1.65; overflow-wrap: anywhere; }
+.include { color: #77532c; padding: 12rpx 20rpx; border-radius: 32rpx; background: #f8edd7; margin-top: 12rpx; font-size: 26rpx; text-align: left; overflow-wrap: anywhere; }
+.leader { margin: 8rpx 20rpx 0; border-bottom: 3rpx dotted #e4d9cb; }
+.seasoning { margin-top: 20rpx; }
+.seasoning .meta { color: #876e58; margin-bottom: 5rpx; }
+.direction { border-top: 2rpx dashed #ded7cc; padding-top: 32rpx; margin-top: 32rpx; }
+.step { display: flex; align-items: baseline; margin-top: 20rpx; }
+.step .number { min-width: 58rpx; color: #9d6c44; }
+.save-dock { justify-content: center; }
+.social-action { min-height: 92rpx; padding: 0 12rpx; color: #75665c; font-size: 29rpx; }
+.social-action .icon { margin-right: 8rpx; }
+.social-action.liked { color: #af4c3d; }
+.social-dock .pill { min-width: 174rpx; font-size: 29rpx; padding: 0 20rpx; }
+.save-dock .pill { flex: 1; padding: 0 18rpx; font-size: 30rpx; }
+.save-dock .pill + .pill { margin-left: 20rpx; }
+.history, .source-link { padding: 24rpx 32rpx; margin-bottom: 38rpx; }
+.history .spread, .source-link { width: 100%; }
+.source-link { text-align: left; font-size: 27rpx; border-radius: 30rpx; background: #f1e8d9; }
+.source-link .grow { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-right: 15rpx; }
+.source-link .tiny, .history .tiny { margin-right: 14rpx; }
+.memory { border-top: 2rpx dashed #ede4d8; margin-top: 18rpx; padding-top: 18rpx; }
+.memory-photo { height: 92rpx; width: 92rpx; border-radius: 50%; margin-right: 20rpx; }
+.chosen { margin-top: 22rpx; overflow-wrap: anywhere; font-size: 28rpx; }
+.matches { padding: 0 32rpx; }
+.filters { margin-bottom: 28rpx; }
+.filters button { padding: 14rpx 20rpx; font-size: 27rpx; border-radius: 40rpx; color: #785c47; }
+.filters .active { background: #45332b; color: #fff; }
+.round-photo { border-radius: 50%; border: 5rpx solid #fff; }
+.no-results { text-align: center; padding: 80rpx 0; }
+.no-results .pill { margin: 26rpx auto 0; font-size: 29rpx; }
+.missing, .ready { font-size: 25rpx; margin-top: 8rpx; color: #a05238; overflow-wrap: anywhere; }
+.ready { color: #547148; }
+.expired { color: #a4382c; }
+.no-facts { height: 48rpx; }
+.book-note { margin-top: 26rpx; border-radius: 24rpx; padding: 22rpx 26rpx; background: #fbf2da; }
+.book-note .row { color: #89613e; font-size: 30rpx; margin-bottom: 8rpx; }
+.book-note .tiny { margin-right: 12rpx; }
+.book-note .prose { line-height: 1.8; color: #675343; }
+.gold { color: #ad6516; }
+.record-link { width: 100%; text-align: left; color: #995730; margin-top: 15rpx; padding: 8rpx 0; }

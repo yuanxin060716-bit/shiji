@@ -1,0 +1,7 @@
+<template name="photoSticker">
+  <view class="photo-sticker sticker shape-{{shot.style}}">
+    <view class="photo-edge" style="{{shot.clip}}"></view>
+    <image class="photo-image" src="{{shot.src}}" mode="aspectFill" style="{{shot.clip}}" />
+    <view class="patch" wx:if="{{shot.style === 'film'}}"></view>
+  </view>
+</template>

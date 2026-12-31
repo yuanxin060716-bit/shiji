@@ -1,0 +1,66 @@
+<view class="home">
+  <view class="row brand hand" style="padding-top: {{top}}px; height: {{barHeight}}px">
+    <image class="logo" src="/images/bowl.svg" /><text>食记</text>
+  </view>
+  <view class="cover">
+    <view class="spread masthead">
+      <view class="heading question">今天<text class="mark">吃什么</text>？</view>
+      <view class="tape date"><image class="sun" src="/images/sun.svg" />{{date}}</view>
+    </view>
+    <view class="reminders" wx:if="{{stockError || soonCount || expiredCount}}">
+      <button class="row due-link" wx:if="{{soonCount}}" bindtap="showDue">
+        <view class="row grow">
+          <view class="row due-item" wx:for="{{due}}" wx:key="name">
+            <text class="soon-names">{{item.name}}</text><text class="deadline">{{item.deadline}}</text>
+          </view>
+          <text wx:if="{{dueCount > 2}}" class="more-due">等{{dueCount}}种</text>
+        </view>
+        <text class="due-action">看看能做什么</text><view class="chevron"></view>
+      </button>
+      <button class="row fridge-alert" wx:if="{{stockError || expiredCount}}" bindtap="goToFridge">
+        <image class="tiny" src="/images/fridge.svg" />
+        <view class="grow">{{stockError ? '库存读取失败，去冰箱重试' : expiredCount + ' 批已过期，请丢弃'}}</view>
+        <text wx:if="{{expiredCount}}">去冰箱处理</text><view class="chevron"></view>
+      </button>
+    </view>
+    <view class="spread tools">
+      <view class="row">
+        <button wx:for="{{limits}}" wx:key="*this" data-index="{{index}}" class="time {{limit === item ? 'chosen' : ''}}" bindtap="chooseTime">{{item ? item + ' 分钟内' : '不限时'}}</button>
+      </view>
+      <button class="shuffle" bindtap="changeMenu" wx:if="{{more}}">换一桌 ↻</button>
+    </view>
+    <view class="paper bound menu">
+      <button class="row choice" wx:for="{{picks}}" wx:key="name" bindtap="pickDish" data-index="{{index}}">
+        <image class="sticker food {{item.photo ? 'round-photo' : ''}}" src="{{item.art}}" mode="{{item.photo ? 'aspectFill' : 'aspectFit'}}" />
+        <view class="grow">
+          <view class="spread"><text class="dish">{{item.name}}</text><text class="duration">{{item.time || '用时未填'}}</text></view>
+          <view class="sub">{{item.source}} · <text class="{{item.ready ? 'ready' : ''}}">{{item.hint}}</text></view>
+          <view class="row use-soon" wx:if="{{item.soon}}">
+            <text class="soon-names">{{item.soon.names}}</text>
+            <text class="deadline">{{item.soon.label}}</text>
+          </view>
+        </view>
+        <view class="chevron"></view>
+      </button>
+      <button class="decide" bindtap="decide">就从这三道里，帮我选一个</button>
+    </view>
+    <view class="actions row">
+      <button class="pill light" bindtap="goToCamera"><image class="icon" src="/images/camera.svg" />拍照识菜</button>
+      <button class="pill" bindtap="quickMeal"><image class="icon" src="/images/plus-white.svg" />记一餐</button>
+    </view>
+  </view>
+  <view class="shortcuts spread hand">
+    <button class="shortcut" bindtap="goToMyBook">
+      <image src="/images/book.svg" /><text>我的谱本</text>
+    </button>
+    <button class="shortcut" bindtap="goToCalendar">
+      <image src="/images/calendar.svg" /><text>美食日历</text>
+    </button>
+    <button class="shortcut" bindtap="goToFridge">
+      <image src="/images/fridge.svg" /><text>我的冰箱</text>
+    </button>
+    <button class="shortcut" bindtap="goToHall">
+      <image src="/images/hall.svg" /><text>好友厨房</text>
+    </button>
+  </view>
+</view>

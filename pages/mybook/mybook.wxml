@@ -1,0 +1,58 @@
+<import src="../photo.wxml" />
+<include src="../journal.wxml" />
+<view class="sheet {{total ? 'with-dock' : ''}}">
+  <view wx:if="{{!total}}" class="blank ruled">
+    <view class="sketch">
+      <image class="halo" src="/images/halo.svg" />
+      <image class="art sticker" src="/images/croissant.png" mode="aspectFit" />
+    </view>
+    <view class="heading">第一道菜，<text class="mark">记什么好？</text></view>
+    <view class="meta">从一道自己常做的菜开始吧</view>
+    <button class="pill" bindtap="writeRecipe"><image class="icon" src="/images/plus-white.svg" />手写菜谱</button>
+    <button class="row import-link" bindtap="importLink"><image class="tiny" src="/images/link.svg" />从小红书、抖音或 B 站导入</button>
+    <button class="camera-link" bindtap="goToCamera">拍照识菜</button>
+  </view>
+  <block wx:else>
+    <view class="intro spread">
+      <view class="heading"><text class="mark">我的拿手菜</text></view>
+      <view class="tape">共 {{total}} 道</view>
+    </view>
+    <button class="row import-link" bindtap="importLink">
+      <image class="tiny" src="/images/link.svg" />粘贴链接导入<text class="grow meta">小红书 · 抖音 · B 站</text><view class="chevron"></view>
+    </button>
+    <view class="filters">
+      <button wx:for="{{filters}}" wx:key="*this" class="row tab {{filter === item ? 'active' : ''}}" data-index="{{index}}" bindtap="chooseFilter">
+        <image wx:if="{{item === '收藏'}}" class="tiny" src="/images/heart.svg" />{{item}}
+      </button>
+    </view>
+    <view class="paper paper-lines collection bound">
+      <view class="book-row" wx:for="{{recipes}}" wx:key="recipeId">
+        <view class="row grow" data-index="{{index}}" bindtap="viewRecipe" hover-class="pressed">
+          <view wx:if="{{item.shot}}" class="print-thumb"><template is="photoSticker" data="{{shot: item.shot}}" /></view>
+          <image wx:else class="sticker thumb" src="{{item.art}}" mode="aspectFit" />
+          <view class="grow">
+            <view class="dish">{{item.dishName}}</view>
+            <view class="meta small">{{item.category}}<text wx:if="{{item.time}}"> · {{item.time}}</text><text wx:if="{{item.difficulty}}"> · {{item.difficulty}}</text></view>
+            <view class="meta small snippet" wx:if="{{item.note}}">{{item.note}}</view>
+            <view class="meta small" wx:elif="{{item.platform}}">来自{{item.platform}}</view>
+            <view class="meta small" wx:elif="{{item.friendName}}">来自 {{item.friendName}} 的厨房</view>
+          </view>
+        </view>
+        <button class="heart" bindtap="toggleFavorite" data-index="{{index}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.dishName}}">
+          <image src="{{item.favorite ? '/images/heart.svg' : '/images/unlike.svg'}}" />
+        </button>
+        <button class="remove" bindtap="deleteRecipe" data-index="{{index}}" aria-label="移除{{item.dishName}}"><image class="tiny" src="/images/trash.svg" /></button>
+      </view>
+      <view class="no-favorites" wx:if="{{!recipes.length}}">
+        <image class="sticker" src="/images/croissant.png" mode="aspectFit" />
+        <view class="dish">还没收藏菜谱</view>
+        <view class="meta">点一下菜名旁的爱心，就能在这里找到它</view>
+        <button class="camera-link" data-index="0" bindtap="chooseFilter">看看全部菜谱</button>
+      </view>
+    </view>
+    <view class="dock book-dock">
+      <button class="pill light" bindtap="writeRecipe"><image class="icon" src="/images/pen.svg" />手写菜谱</button>
+      <button class="pill" bindtap="goToCamera"><image class="icon" src="/images/camera-white.svg" />再拍一道</button>
+    </view>
+  </block>
+</view>

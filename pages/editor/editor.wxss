@@ -1,0 +1,23 @@
+.editor-head { padding: 20rpx 30rpx 44rpx 16rpx; }
+.editor-print { width: 160rpx; height: 160rpx; margin-right: 32rpx; }
+.editor-head > .sticker { width: 154rpx; height: 144rpx; margin-right: 32rpx; transform: rotate(-6deg); }
+.review-label { font-size: 25rpx; text-align: center; margin: -12rpx 0 36rpx; overflow-wrap: anywhere; }
+.kcal { margin-top: 16rpx; }
+.kcal input { height: 66rpx; margin-left: 24rpx; }
+.editor-head .name { height: 78rpx; font-size: 42rpx; border-bottom: 3rpx dashed #dbcebd; -webkit-text-stroke: .018em currentColor; }
+.edit-paper { padding: 42rpx 36rpx 36rpx; }
+.dish { font-size: 34rpx; }
+.category-list { display: flex; flex-wrap: wrap; margin: 18rpx -8rpx 22rpx; }
+.choice { width: 30%; margin: 6rpx 1.66%; padding: 14rpx 0; background: #f5f1eb; font-size: 28rpx; border-radius: 34rpx; color: #695449; }
+.choice.picked { background: #40352e; color: white; }
+.details .grow + .grow { border-left: 2rpx solid #ece3d9; padding-left: 32rpx; }
+input, textarea { font: inherit; font-size: 30rpx; color: #514033; width: 100%; box-sizing: border-box; }
+.details input { height: 62rpx; }
+.field { border-top: 2rpx dashed #dfd5c9; margin-top: 24rpx; padding-top: 24rpx; }
+.field .small { margin-top: 8rpx; }
+textarea { display: block; line-height: 1.85; min-height: 100rpx; margin-top: 14rpx; }
+.memo { margin-top: 24rpx; padding: 22rpx 26rpx; background: #fbf2da; border-radius: 24rpx; }
+.memo .dish { color: #89613e; }
+.editor-dock .pill { flex: 1; padding: 0 22rpx; }
+.editor-dock .pill + .pill { flex: 2; margin-left: 24rpx; }
+.blank .pill { margin-top: 44rpx; }

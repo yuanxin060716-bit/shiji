@@ -1,0 +1,53 @@
+<include src="../journal.wxml" />
+<view class="sheet {{justSaved ? 'with-dock' : ''}}" wx:if="{{meal}}">
+  <view class="intro spread"><text class="tape">{{meal.date}}</text><button class="row edit" bindtap="editMeal"><image class="tiny" src="/images/pen.svg" />补记这一餐</button></view>
+  <view class="paper bound memory {{justSaved ? 'row summary' : ''}}">
+    <view class="ruled">
+      <image class="sticker plate {{meal.shot ? 'real' : ''}}" src="{{meal.shot ? meal.shot.src : meal.art}}" mode="{{meal.shot ? 'aspectFill' : 'aspectFit'}}" />
+    </view>
+    <view class="grow">
+      <view class="heading">{{meal.name}}</view>
+      <view class="meta">{{meal.shot ? '成品照片' : '示意贴纸'}}{{meal.servings ? ' · ' + meal.servings + ' 人份' : ''}}<text class="gold" wx:if="{{meal.rating}}">　★ {{meal.rating}} / 5</text></view>
+      <view wx:if="{{meal.note && justSaved}}" class="meta short-note">{{meal.note}}</view>
+      <view wx:elif="{{meal.note}}" class="memo"><view class="meta">我的心得 · 仅自己可见</view>{{meal.note}}</view>
+    </view>
+  </view>
+  <view class="paper section" wx:if="{{meal.used || portions.length || stockError || expiredNames || (meal.needs && meal.needs.length)}}">
+    <view class="dish"><text class="mark">{{meal.used ? '已从冰箱扣除' : '核对冰箱用量'}}</text></view>
+    <view class="memo" wx:if="{{meal.used}}">{{meal.used}}</view>
+    <button wx:elif="{{stockError}}" class="pill light" bindtap="onShow">库存读取失败，点此重试</button>
+    <block wx:else>
+      <view class="stock-warning" wx:if="{{expiredNames}}">{{expiredNames}}有过期批次，已从可用量中排除，请丢弃。</view>
+      <view class="meta" wx:if="{{portions.length}}">按实际用量修改，留空或填 0 就不扣。</view>
+      <view class="meta" wx:else>冰箱里没有匹配的可用食材，无需扣除。</view>
+      <view class="edit" wx:if="{{stockChanged}}" aria-role="alert">库存有变化，请重新核对用量</view>
+      <view class="row portion" wx:for="{{portions}}" wx:key="name">
+        <view class="grow">{{item.name}}<view class="meta">还剩 {{item.available}}{{item.unit}}</view></view>
+        <input type="digit" maxlength="10" data-field="{{index}}" value="{{item.amount}}" bindinput="typeAmount" placeholder="实际用量" />
+        <text>{{item.unit}}</text>
+      </view>
+      <button wx:if="{{portions.length && !justSaved}}" class="pill" bindtap="useStock">核对并扣库存</button>
+    </block>
+  </view>
+  <view class="paper section" wx:if="{{friend}}">
+    <view class="dish"><text class="mark">{{meal.homework ? '我的作业' : '给' + friend.friendName + '交作业'}}</text></view>
+    <view class="meta">示例厨房 · 仅本机可见</view>
+    <block wx:if="{{meal.homework}}">
+      <view class="memo">{{meal.homework.message || '已交成品照片'}}</view>
+      <view class="spread"><button class="edit" bindtap="homework">撤回作业</button><button class="pill light" bindtap="seeHomework">看看作业 ›</button></view>
+    </block>
+    <block wx:elif="{{meal.shot}}">
+      <textarea id="homework" data-field="message" maxlength="120" auto-height value="{{message}}" bindinput="typeMessage" placeholder="单独给好友写句话（选填）" />
+      <button class="pill light" bindtap="homework">用这张成品照交作业</button>
+    </block>
+    <button wx:else class="pill light" bindtap="editMeal">补一张成品照再交作业</button>
+  </view>
+  <view wx:if="{{justSaved}}" class="dock">
+    <block wx:if="{{portions.length && !stockError}}">
+      <button class="pill light" bindtap="goBack">不扣库存，完成</button>
+      <button class="pill" bindtap="useStock">核对并扣库存</button>
+    </block>
+    <button wx:else class="pill" bindtap="goBack">完成</button>
+  </view>
+</view>
+<view class="sheet blank" wx:else>这条记录已删除</view>

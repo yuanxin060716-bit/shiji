@@ -1,0 +1,70 @@
+<include src="../journal.wxml" />
+<view class="sheet {{ingredients.length ? 'with-dock' : ''}}">
+  <view class="load-error" wx:if="{{stockError && !panel}}" aria-role="alert">
+    <view class="dish">暂时读不到冰箱清单</view>
+    <view class="meta">已暂停修改，重新读取后再试。</view>
+    <button class="pill" bindtap="loadIngredients">重新读取</button>
+  </view>
+  <view class="blank ruled" wx:if="{{!ingredients.length && !stockError}}">
+    <view class="sketch">
+      <image class="halo" src="/images/halo.svg" />
+      <image class="art sticker" src="/images/groceries.png" mode="aspectFit" />
+    </view>
+    <view class="heading">冰箱里<text class="mark">有什么？</text></view>
+    <view class="meta">拍下冰箱里的食材，看看能做哪几道菜</view>
+    <button class="pill" bindtap="scanFridge"><image class="icon" src="/images/camera-white.svg" />拍照录入</button>
+    <button class="manual hand" bindtap="addIngredientNew">手动添加食材</button>
+  </view>
+  <block wx:elif="{{ingredients.length}}">
+    <view class="spread intro">
+      <view class="grow">
+        <view class="heading"><text class="mark">冰箱清单</text></view>
+        <view class="meta">共 {{ingredients.length}} 批<text class="expired" wx:if="{{expiredCount}}"> · {{expiredCount}} 批已过期</text><text class="soon" wx:if="{{soonCount}}"> · {{soonCount}} 批临期</text><text wx:if="{{!soonCount && !expiredCount}}"> · 勾选想用的食材</text></view>
+      </view>
+      <image class="sticker pantry" mode="aspectFit" src="/images/tomatoes.png" />
+    </view>
+    <view class="paper inventory bound {{stockError ? 'read-only' : ''}}">
+      <view wx:for="{{groups}}" wx:for-item="group" wx:key="title" class="section">
+        <view class="row section-header {{group.title === '已过期' ? 'expired' : group.title === '即将到期' ? 'soon' : ''}}">
+          <text class="section-title">{{group.title}}</text>
+          <text class="count">{{group.indices.length}} 批</text>
+          <view class="grow rule"></view>
+          <button wx:if="{{index === 0}}" class="add row hand" bindtap="addIngredientNew"><image class="tiny" src="/images/plus.svg" />添加食材</button>
+        </view>
+        <view class="book-row" wx:for="{{group.indices}}" wx:for-item="idx" wx:key="*this">
+          <view class="row selector grow" data-index="{{idx}}" bindtap="toggleSelect" bindlongpress="editIngredient" hover-class="pressed" aria-role="checkbox" aria-checked="{{ingredients[idx].selected}}" aria-disabled="{{expiryInfo[idx].expired}}">
+            <view wx:if="{{expiryInfo[idx].expired}}" class="tick warning">!</view>
+            <view wx:else class="tick {{ingredients[idx].selected ? 'checked' : ''}}">
+              <image src="/images/check.svg" wx:if="{{ingredients[idx].selected}}" class="tiny" />
+            </view>
+            <view class="grow">
+              <view class="dish {{expiryInfo[idx].soon ? 'soon' : ''}}">{{ingredients[idx].name}}</view>
+              <view wx:if="{{ingredients[idx].expiryDate}}" class="expiry {{expiryInfo[idx].expired ? 'expired' : expiryInfo[idx].soon ? 'soon' : ''}}">{{expiryInfo[idx].label}}</view>
+            </view>
+          </view>
+          <view wx:if="{{expiryInfo[idx].expired}}" class="row quantity">
+            <view class="number">{{ingredients[idx].quantity}}<text class="small">{{ingredients[idx].unit}}</text></view>
+            <button class="discard" bindtap="discardBatch" data-index="{{idx}}" aria-label="确认已丢弃{{ingredients[idx].name}}">丢弃了</button>
+          </view>
+          <view wx:else class="row quantity">
+            <button bindtap="qtyMinus" data-index="{{idx}}" aria-label="减少{{ingredients[idx].name}}"><image class="tiny" src="/images/minus.svg" /></button>
+            <view class="number">{{ingredients[idx].quantity}}<text class="small">{{ingredients[idx].unit}}</text></view>
+            <button bindtap="qtyPlus" data-index="{{idx}}" aria-label="增加{{ingredients[idx].name}}"><image class="tiny" src="/images/plus.svg" /></button>
+          </view>
+          <button class="manage" bindtap="toggleActions" data-index="{{idx}}" aria-label="管理这批{{ingredients[idx].name}}" aria-expanded="{{actionsIndex === idx}}">{{actionsIndex === idx ? '收起' : '管理'}}</button>
+          <view class="row batch-actions" wx:if="{{actionsIndex === idx}}">
+            <button wx:if="{{!expiryInfo[idx].expired}}" bindtap="finishBatch" data-index="{{idx}}">吃完了</button>
+            <button bindtap="restock" data-index="{{idx}}">补货了</button>
+            <button bindtap="editIngredient" data-index="{{idx}}">修改</button>
+            <button wx:if="{{!expiryInfo[idx].expired}}" class="expired" bindtap="discardBatch" data-index="{{idx}}">丢弃了</button>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="note-end">点「管理」记消耗或补货，长按食材可修改</view>
+    <view class="dock" wx:if="{{!stockError}}">
+      <button class="pill light" bindtap="scanFridge"><image class="icon" src="/images/camera.svg" />拍照录入</button>
+      <button class="pill" disabled="{{!hasSelected}}" bindtap="cookWithSelected">{{hasSelected ? '用这些食材做菜' : '请先勾选食材'}}</button>
+    </view>
+  </block>
+</view>

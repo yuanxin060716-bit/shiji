@@ -1,0 +1,76 @@
+<view class="journal-nav" style="padding-top: {{navTop}}px">
+  <view class="nav-line" style="height: {{navHeight}}px">
+    <button class="nav-back" bindtap="goBack" aria-label="返回"><view class="chevron"></view></button>
+    <text class="nav-name">{{navTitle}}</text>
+  </view>
+</view>
+<view wx:if="{{notice}}" class="journal-notice" aria-role="alert">
+  <view class="note-star"></view><text>{{notice}}</text>
+</view>
+<view wx:if="{{panel}}" class="veil {{panel.busy ? 'scanning' : ''}}">
+  <view class="shade" catchtouchmove="stopScroll"></view>
+  <view class="paper journal-panel" aria-role="dialog" aria-label="{{panel.title}}">
+    <view class="patch"></view>
+    <view class="panel-art ruled" wx:if="{{panel.art}}">
+      <image class="sticker" src="{{panel.art}}" mode="aspectFit" />
+    </view>
+    <view class="dish"><text class="mark">{{panel.title}}</text></view>
+    <view class="panel-copy" wx:if="{{panel.content}}">{{panel.content}}</view>
+    <block wx:if="{{panel.form}}">
+      <view class="field-line row">
+        <label class="field-label" for="item-name">食材</label>
+        <input class="grow" id="item-name" placeholder="比如番茄" data-field="name" value="{{panel.name}}" bindinput="editField" cursor-spacing="48" />
+      </view>
+      <view class="field-line row">
+        <label class="field-label" for="item-qty">数量</label>
+        <input class="grow" id="item-qty" type="digit" data-field="qty" value="{{panel.qty}}" placeholder="填写数量" bindinput="editField" confirm-type="done" bindconfirm="confirmPanel" cursor-spacing="70" />
+        <input class="unit-input" id="item-unit" data-field="unit" value="{{panel.unit}}" maxlength="4" bindinput="editField" placeholder="单位" />
+      </view>
+      <view class="field-line row" wx:if="{{panel.batchLabels.length > 1}}">
+        <text class="field-label">批次</text>
+        <picker class="grow fridge-picker" mode="selector" range="{{panel.batchLabels}}" value="{{panel.batch}}" data-field="batch" bindchange="editField" aria-label="选择补货批次">
+          <view class="row picker-value"><text class="grow">{{panel.batchLabels[panel.batch]}}</text><view class="chevron"></view></view>
+        </picker>
+      </view>
+      <view class="field-line row" wx:if="{{panel.batch == 0}}">
+        <text class="field-label">分类</text>
+        <picker class="grow fridge-picker" mode="selector" range="{{panel.categories}}" value="{{panel.categoryIndex}}" data-field="categoryIndex" bindchange="editField" aria-label="食材分类">
+          <view class="row picker-value"><text>{{panel.categories[panel.categoryIndex]}}</text><view class="chevron"></view></view>
+        </picker>
+      </view>
+      <view class="field-line row" wx:if="{{panel.batch == 0}}">
+        <text class="field-label">过期日期</text>
+        <picker class="grow fridge-picker" mode="date" value="{{panel.expiryDate}}" start="1900-01-01" end="2100-12-31" data-field="expiryDate" bindchange="editField" aria-label="过期日期，选填">
+          <view class="row picker-value">
+            <text>{{panel.expiryDate || '选择日期（选填）'}}</text><view class="chevron"></view>
+          </view>
+        </picker>
+        <button wx:if="{{panel.expiryDate}}" class="clear-date" bindtap="clearExpiry" aria-label="清除过期日期">清除</button>
+      </view>
+      <view class="meta unit-help">{{panel.batch == 0 ? '填好日期后，提前 3 天在首页和冰箱提醒' : '补到这一批，沿用原来的分类和过期日期'}}</view>
+    </block>
+    <block wx:if="{{panel.scanItems}}">
+      <view class="meta unit-help">核对名称，填写数量和单位。数量留空的跳过，填好的另记一批。</view>
+      <view class="scan-items">
+        <view class="row field-line" wx:for="{{panel.scanItems}}" wx:key="id">
+          <input class="grow" aria-label="食材名称" data-field="scanItems[{{index}}].name" value="{{item.name}}" bindinput="editField" placeholder="食材" />
+          <input class="scan-qty" aria-label="{{item.name}}数量" type="digit" data-field="scanItems[{{index}}].qty" value="{{item.qty}}" bindinput="editField" placeholder="数量" />
+          <input class="unit-input" aria-label="{{item.name}}单位" maxlength="4" data-field="scanItems[{{index}}].unit" value="{{item.unit}}" bindinput="editField" placeholder="单位" />
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{panel.error}}" class="field-error" aria-role="alert">{{panel.error}}</view>
+    <block wx:if="{{panel.busy}}">
+      <view class="row progress"><view class="note-star"></view>食材识别中…</view>
+      <button class="cancel-scan" bindtap="confirmPanel">取消识别</button>
+    </block>
+    <view class="row panel-actions" wx:elif="{{panel.stale}}">
+      <button class="pill" bindtap="closePanel">返回清单</button>
+    </view>
+    <view class="row panel-actions" wx:else>
+      <button class="pill secondary" wx:if="{{!panel.single}}" bindtap="closePanel">取消</button>
+      <button class="pill {{panel.danger ? 'remove-action' : ''}}" bindtap="confirmPanel">{{stockError && panel.error ? (panel.danger ? '重试移除' : '重试保存') : panel.batch > 0 ? '补到这一批' : panel.action}}</button>
+    </view>
+    <button class="alternative" wx:if="{{panel.alternative}}" bindtap="panelAlternative">{{panel.alternative}}</button>
+  </view>
+</view>

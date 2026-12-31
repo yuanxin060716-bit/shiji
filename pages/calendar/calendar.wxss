@@ -1,0 +1,38 @@
+.turning button { display: flex; align-items: center; justify-content: center; width: 82rpx; height: 80rpx; }
+.turning button[disabled] { background: transparent; opacity: .3; }
+.turning .chevron { margin: 0; border-color: #695244; }
+.prev { transform: rotate(225deg); }
+.month { padding: 32rpx 18rpx 18rpx; text-align: center; }
+.grid { display: flex; flex-wrap: wrap; }
+.weekday, .day { width: 14.28%; }
+.weekday { color: #967961; padding-bottom: 14rpx; }
+.day { display: flex; flex-direction: column; align-items: center; height: 102rpx; border-radius: 20rpx; font-size: 26rpx; padding-top: 4rpx; }
+.day[disabled] { color: #cabeb6; background: transparent; }
+.today { color: #ab492f; -webkit-text-stroke: .04em; }
+.selected { background: #fce7b3; }
+.stamp { width: 60rpx; height: 56rpx; transform: rotate(-7deg); }
+.portrait { border-radius: 50%; border: 4rpx solid white; }
+.stat { margin-top: 12rpx; padding-top: 12rpx; border-top: 2rpx dashed #e2d5c8; }
+.day-title { margin: 36rpx 16rpx 24rpx; }
+.log { padding: 0 12rpx 0 30rpx; }
+.log .thumb { width: 110rpx; height: 110rpx; }
+.log .dish { font-size: 34rpx; }
+.memo, .linked { white-space: pre-wrap; overflow-wrap: anywhere; }
+.remove { padding: 24rpx; }
+.empty { text-align: center; padding: 32rpx 0; }
+.add { justify-content: center; }
+.add .pill { min-width: 406rpx; }
+.entry { padding: 32rpx 36rpx; }
+.picture { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 288rpx; color: #806957; }
+.picture .camera { width: 88rpx; height: 88rpx; margin-bottom: 20rpx; }
+.print { width: 260rpx; height: 260rpx; transform: rotate(-5deg); margin: 20rpx auto; border: 12rpx solid white; border-radius: 50%; }
+.entry .dish { margin: 32rpx 0 14rpx; font-size: 34rpx; }
+.entry input, .linked, .entry textarea { width: 100%; font: inherit; font-size: 30rpx; padding-bottom: 15rpx; border-bottom: 2rpx dashed #e7dcd2; }
+.entry textarea { min-height: 120rpx; line-height: 1.8; }
+.save { flex: 1; margin-left: 22rpx; }
+.rating { margin-top: 24rpx; font-size: 31rpx; }
+.rating button { color: #bda180; font-size: 47rpx; width: 68rpx; }
+.rating .gold, .gold { color: #ba701b; }
+.record { text-align: left; }
+.detail-link { color: #955c3a; margin-top: 10rpx; font-size: 26rpx; }
+.picture[disabled] { background-color: transparent; color: #876e58; }

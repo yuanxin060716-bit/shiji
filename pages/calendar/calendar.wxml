@@ -1,0 +1,68 @@
+<include src="../journal.wxml" />
+<view class="sheet with-dock">
+  <block wx:if="{{draft}}">
+    <view class="intro spread">
+      <view class="heading"><text class="mark">{{editing ? '补记这一餐' : '记下这一餐'}}</text></view>
+      <text class="tape">{{label}}</text>
+    </view>
+    <view class="paper bound entry">
+      <button class="picture ruled" bindtap="choosePhoto" disabled="{{saving || shared}}">
+        <image wx:if="{{photo}}" class="print sticker" src="{{photo}}" mode="aspectFill" />
+        <image wx:else class="camera" src="/images/camera.svg" />
+        <text>{{shared ? '撤回作业后可更换照片' : photo ? '换张照片' : '拍照或从相册选一张（选填）'}}</text>
+      </button>
+      <view class="dish">吃了什么</view>
+      <view wx:if="{{linked}}" class="linked">{{draft.name}}<text wx:if="{{servings}}"> · {{servings}} 人份</text></view>
+      <input wx:else id="meal-name" data-field="name" value="{{draft.name}}" bindinput="typeMeal" maxlength="60" bindconfirm="saveMeal" confirm-type="done" placeholder="写个菜名就能保存" />
+      <view class="spread rating">
+        <text>给自己打分</text>
+        <view class="row">
+          <button wx:for="{{stars}}" wx:key="*this" class="{{draft.rating >= item ? 'gold' : ''}}" bindtap="rateMeal" data-index="{{item}}" aria-label="{{item}} 星">{{draft.rating >= item ? '★' : '☆'}}</button>
+        </view>
+      </view>
+      <view class="dish">这一餐的感受</view>
+      <textarea id="meal-note" data-field="note" value="{{draft.note}}" bindinput="typeMeal" auto-height maxlength="500" placeholder="好吃在哪儿？下次想怎么改？（选填）" />
+      <view wx:if="{{linked && !editing}}" class="meta">保存后可核对用量，确认后才会扣库存。</view>
+    </view>
+    <view class="dock">
+      <button class="pill light" disabled="{{saving}}" bindtap="closeDraft">取消</button>
+      <button class="pill save" disabled="{{saving}}" bindtap="saveMeal">{{saving ? '保存中…' : editing ? '保存修改' : '记入日历'}}</button>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="intro spread">
+      <view class="heading"><text class="mark">{{year}} 年 {{month}} 月</text></view>
+      <view class="row turning">
+        <button bindtap="turnMonth" data-index="-1" aria-label="上个月"><view class="chevron prev"></view></button>
+        <button bindtap="turnMonth" data-index="1" disabled="{{current}}" aria-label="下个月"><view class="chevron"></view></button>
+      </view>
+    </view>
+    <view class="paper bound month">
+      <view class="grid">
+        <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+        <block wx:for="{{days}}" wx:key="date">
+          <button wx:if="{{item.number}}" class="day {{item.date === date ? 'selected' : ''}}" bindtap="chooseDay" data-index="{{index}}" disabled="{{item.future}}">
+            <text class="{{item.today ? 'today' : ''}}">{{item.number}}</text>
+            <image wx:if="{{item.art}}" class="stamp sticker {{item.photo ? 'portrait' : ''}}" mode="{{item.photo ? 'aspectFill' : 'aspectFit'}}" src="{{item.art}}" />
+          </button>
+          <view wx:else class="day"></view>
+        </block>
+      </view>
+      <view class="meta stat">这个月，记下了 {{total}} 道菜</view>
+    </view>
+    <view class="spread day-title"><text class="dish">{{label}}</text><text wx:if="{{meals.length}}" class="tape">{{meals.length}} 道</text></view>
+    <view class="paper log" wx:if="{{meals.length}}">
+      <view class="row book-row" wx:for="{{meals}}" wx:key="id">
+        <image class="thumb sticker {{item.shot ? 'portrait' : ''}}" mode="{{item.shot ? 'aspectFill' : 'aspectFit'}}" src="{{item.shot ? item.shot.src : item.art}}" />
+        <button class="grow record" bindtap="viewMeal" data-index="{{index}}">
+          <view class="dish">{{item.name}}</view>
+          <view class="meta memo" wx:if="{{item.note}}">{{item.note}}</view>
+          <view class="detail-link"><text class="gold" wx:if="{{item.rating}}">★ {{item.rating}}　</text>{{item.homework ? '我的作业' : item.used ? '库存已扣' : item.needs && item.needs.length ? '补记与用量' : '详情与补记'}} ›</view>
+        </button>
+        <button class="remove" bindtap="deleteMeal" data-index="{{index}}" aria-label="删除记录"><image class="tiny" src="/images/trash.svg" /></button>
+      </view>
+    </view>
+    <view wx:else class="meta empty ruled">这天还没有记录，给它贴上第一道菜吧</view>
+    <view class="dock add"><button class="pill" bindtap="startMeal"><image class="icon" src="/images/plus-white.svg" />记一餐</button></view>
+  </block>
+</view>

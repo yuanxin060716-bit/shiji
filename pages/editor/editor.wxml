@@ -1,0 +1,63 @@
+<import src="../photo.wxml" />
+<include src="../journal.wxml" />
+<view class="sheet with-dock">
+  <view wx:if="{{missing}}" class="blank ruled">
+    <view class="heading">这道菜已移出谱本</view>
+    <button class="pill" bindtap="goBack">返回</button>
+  </view>
+  <block wx:else>
+    <view class="row editor-head ruled">
+      <view wx:if="{{shot}}" class="editor-print"><template is="photoSticker" data="{{shot: shot}}" /></view>
+      <image wx:else class="sticker" src="{{art}}" mode="aspectFit" />
+      <view class="grow">
+        <label class="meta" for="dish-name">菜名</label>
+        <input id="dish-name" class="name" value="{{draft.dishName}}" data-field="dishName" maxlength="60" placeholder="写下菜名" bindinput="updateDraft" cursor-spacing="70" />
+      </view>
+    </view>
+    <view class="meta review-label" wx:if="{{reviewing}}">AI 生成的用量、做法和热量仅供参考，可直接修改</view>
+    <view wx:if="{{source}}" class="meta review-label">
+      <view>{{platform}}{{source.author ? ' · ' + source.author : ''}} · {{origin}}</view>
+      <view>请核对用量和步骤。保存后可在详情页复制原链接。</view>
+    </view>
+    <view class="paper bound edit-paper">
+      <view class="dish"><text class="mark">菜谱分类</text></view>
+      <view class="category-list">
+        <button wx:for="{{categories}}" wx:key="*this" data-index="{{index}}" class="choice {{item === draft.category ? 'picked' : ''}}" bindtap="chooseCategory">{{item}}</button>
+      </view>
+      <view class="row details">
+        <view class="grow">
+          <label for="dish-time" class="meta">用时</label>
+          <input id="dish-time" value="{{draft.time}}" data-field="time" placeholder="如 15 分钟" maxlength="24" bindinput="updateDraft" cursor-spacing="80" />
+        </view>
+        <view class="grow">
+          <label for="dish-level" class="meta">难度</label>
+          <input id="dish-level" value="{{draft.difficulty}}" data-field="difficulty" placeholder="如 简单" maxlength="16" bindinput="updateDraft" cursor-spacing="80" />
+        </view>
+      </view>
+      <view class="row kcal" wx:if="{{shot && !source}}">
+        <label for="dish-calories" class="meta">参考热量</label>
+        <input class="grow" id="dish-calories" value="{{draft.calories}}" data-field="calories" placeholder="选填，如 320 千卡 / 份" bindinput="updateDraft" cursor-spacing="100" />
+      </view>
+      <view class="field">
+        <label class="dish mark" for="dish-ingredients">食材和用量</label>
+        <view class="meta small" wx:if="{{guideServings}}">当前为 {{guideServings}} 人份，手动改用量后将不再自动换算。</view>
+        <textarea id="dish-ingredients" data-field="ingredients" value="{{draft.ingredients}}" auto-height maxlength="-1" placeholder="番茄 2 个、4 个鸡蛋…" bindinput="updateDraft" cursor-spacing="100" />
+      </view>
+      <view class="field">
+        <view class="spread">
+          <label class="dish mark" for="dish-steps">做法</label>
+          <text class="meta small">{{source || reviewing ? '每行写一步' : '每行写一步，写了做法才会推荐'}}</text>
+        </view>
+        <textarea id="dish-steps" data-field="steps" value="{{draft.steps}}" auto-height maxlength="-1" placeholder="第一步，准备食材…" bindinput="updateDraft" cursor-spacing="100" />
+      </view>
+      <view class="memo">
+        <label class="dish" for="dish-note">我的笔记</label>
+        <textarea id="dish-note" data-field="note" value="{{draft.note}}" auto-height maxlength="-1" placeholder="记下这次的火候、口味和小窍门" bindinput="updateDraft" cursor-spacing="100" />
+      </view>
+    </view>
+    <view class="dock editor-dock">
+      <button class="pill light" bindtap="goBack">取消</button>
+      <button class="pill" bindtap="saveDraft" disabled="{{writing}}"><image class="icon" src="/images/check.svg" />{{writing ? '保存中…' : '保存菜谱'}}</button>
+    </view>
+  </block>
+</view>

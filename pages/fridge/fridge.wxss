@@ -1,0 +1,57 @@
+.manual { padding: 32rpx; color: #785f50; font-size: 30rpx; text-decoration: underline; text-underline-offset: 10rpx; }
+.intro { padding: 20rpx 18rpx 26rpx; }
+.intro .meta { margin-top: 14rpx; font-size: 27rpx; }
+.pantry { width: 144rpx; height: 150rpx; transform: rotate(7deg); }
+.inventory { padding: 20rpx 24rpx; }
+.section-header { min-height: 62rpx; color: #785e49; }
+.section-title { font-size: 30rpx; -webkit-text-stroke: .018em currentColor; }
+.count { margin-left: 10rpx; font-size: 26rpx; }
+.rule { margin: 0 16rpx; height: 2rpx; background: #ede6da; }
+.section + .section { margin-top: 12rpx; }
+.inventory .book-row { padding: 8rpx 0; flex-wrap: wrap; }
+.selector { padding: 10rpx 0; }
+.inventory .dish { font-size: 35rpx; margin-right: 20rpx; }
+.expiry { margin-top: 4rpx; font-size: 25rpx; color: #78695e; line-height: 1.35; }
+.soon { color: #b42b26; }
+.expired { color: #aa4133; }
+.manage { color: #80502d; font-size: 27rpx; padding: 22rpx 0 22rpx 20rpx; }
+.batch-actions { width: 100%; margin: 4rpx 0 14rpx; background: #f8f3e9; border-radius: 22rpx; }
+.batch-actions button { flex: 1; padding: 20rpx 0; }
+.batch-actions button + button { border-left: 2rpx solid #fffefa; }
+.tick {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 20rpx;
+  border: 3rpx solid #c7beb1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checked { background: #312923; border-color: #312923; }
+.warning { color: #a53a2d; border-color: #f9e3da; background: #f9e3da; font-weight: bold; }
+.quantity button { background: #f5f2ec; border-radius: 50%; padding: 18rpx; }
+.quantity .discard { background: #fae9e0; color: #9d392b; border-radius: 36rpx; font-size: 27rpx; padding: 15rpx 22rpx; }
+.quantity image { display: block; }
+.quantity .number { min-width: 98rpx; max-width: 140rpx; overflow-wrap: anywhere; text-align: center; }
+.quantity .small { color: #887a70; margin-left: 4rpx; font-weight: normal; }
+.add { padding: 12rpx 14rpx; font-size: 28rpx; background: #f8edd7; color: #5f402c; border-radius: 36rpx; }
+.add .tiny { margin-right: 6rpx; }
+.dock .pill { font-size: 30rpx; padding: 0 32rpx; }
+.dock .pill + .pill { flex: 1; margin-left: 24rpx; }
+.field-line .unit-input { flex: none; width: 124rpx; color: #885839; text-align: center; background: #f8edd7; border-radius: 18rpx; margin-left: 10rpx; }
+.field-label { width: 122rpx; text-align: left; }
+.fridge-picker { margin-left: 26rpx; }
+.picker-value { min-height: 88rpx; padding-left: 8rpx; color: #785135; }
+.clear-date { padding: 22rpx 0 22rpx 14rpx; font-size: 27rpx; color: #9d4633; }
+.unit-help { padding-top: 16rpx; font-size: 25rpx; letter-spacing: 0; color: #79695c; }
+.load-error { margin: 24rpx 0; padding: 30rpx; text-align: center; background: #fae9e0; border-radius: 30rpx; }
+.load-error .pill { margin: 24rpx auto 0; }
+.read-only { opacity: .65; pointer-events: none; }
+.picker-value .grow { text-align: left; font-size: 27rpx; }
+.scan-items { max-height: 42vh; overflow-y: auto; margin-top: 16rpx; }
+.scan-items .field-line input { margin-left: 0; }
+.scan-items .field-line .scan-qty { width: 152rpx; text-align: center; margin: 0 10rpx; background: #f8f4ee; border-radius: 18rpx; }
+.alternative, .cancel-scan { color: #835839; margin: 16rpx auto 0; padding: 18rpx; font-size: 29rpx; }
+.cancel-scan { text-decoration: underline; text-underline-offset: 8rpx; }

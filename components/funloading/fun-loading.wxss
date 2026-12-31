@@ -1,0 +1,241 @@
+/* 趣味 Loading —— WXSS 动画（全 @keyframes 驱动） */
+
+/* 遮罩层：半透明奶茶色 + 毛玻璃 */
+.loading-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ }
+ 
+ .loading-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(253, 246, 240, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+ }
+ 
+ .loading-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+ }
+ 
+ /* ========== 【上区域】咕嘟咕嘟的小汤锅 ========== */
+ .pot-area {
+  position: relative;
+  width: 160rpx;
+  height: 140rpx;
+ }
+ 
+ /* 锅盖 */
+ .pot-lid {
+  position: absolute;
+  top: -10rpx;
+  left: 10rpx;
+  width: 140rpx;
+  height: 30rpx;
+  background: linear-gradient(180deg, #E8D5C4, #D4BFA9);
+  border-radius: 50%;
+  z-index: 3;
+  animation: lidShake 0.6s ease-in-out infinite;
+ }
+ 
+ .lid-handle {
+  position: absolute;
+  top: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 16rpx;
+  background: #C4A98B;
+  border-radius: 10rpx;
+ }
+ 
+ /* 锅体 */
+ .pot-body {
+  position: absolute;
+  top: 20rpx;
+  left: 0;
+  width: 160rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #B8A08A, #A0856E);
+  border-radius: 0 0 40rpx 40rpx;
+  overflow: hidden;
+ }
+ 
+ .pot-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: rgba(255, 183, 77, 0.3);
+  border-radius: 0 0 40rpx 40rpx;
+ }
+ 
+ /* 气泡（3个大小不同，依次上升）*/
+ .bubble {
+  position: absolute;
+  bottom: 20%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: bubbleUp 2s ease-in-out infinite;
+ }
+ .b1 { left: 30%; width: 18rpx; height: 18rpx; animation-delay: 0s; }
+ .b2 { left: 55%; width: 12rpx; height: 12rpx; animation-delay: 0.5s; }
+ .b3 { left: 70%; width: 14rpx; height: 14rpx; animation-delay: 1.0s; }
+ 
+ /* 水蒸气 */
+ .steam {
+  position: absolute;
+  bottom: 40%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  animation: steamRise 2.5s ease-out infinite;
+ }
+ .s1 { left: 25%; width: 30rpx; height: 20rpx; animation-delay: 0s; }
+ .s2 { left: 50%; width: 24rpx; height: 16rpx; animation-delay: 0.8s; }
+ .s3 { left: 70%; width: 36rpx; height: 22rpx; animation-delay: 1.6s; }
+ 
+ /* ========== 【中区域】小番茄 & 小鸡蛋交替弹跳 ========== */
+ .bounce-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 50rpx;
+  height: 100rpx;
+  margin-top: 20rpx;
+ }
+ 
+ .food-item {
+  animation: bounce 0.8s ease-in-out infinite;
+  position: relative;
+ }
+ .tomato-wrapper { animation-delay: 0.4s; }
+ .egg-wrapper { animation-delay: 0s; }
+ 
+ .food {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: squish 0.8s ease-in-out infinite;
+ }
+ 
+ /* 小番茄 */
+ .tomato {
+  width: 60rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #FF6B6B, #E55039);
+  border-radius: 50% 50% 50% 50% / 50% 50% 55% 55%;
+  position: relative;
+ }
+ .tomato-leaf {
+  position: absolute;
+  top: -12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 16rpx;
+  background: #4CAF50;
+  border-radius: 50% 50% 0 0;
+ }
+ 
+ /* 小鸡蛋 */
+ .egg {
+  width: 52rpx;
+  height: 68rpx;
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  position: relative;
+  box-shadow: inset -6rpx -6rpx 12rpx rgba(0,0,0,0.05);
+ }
+ .egg-eye {
+  position: absolute;
+  width: 8rpx;
+  height: 10rpx;
+  background: #333;
+  border-radius: 50%;
+  top: 32rpx;
+ }
+ .eye-left { left: 16rpx; }
+ .eye-right { right: 16rpx; }
+ .egg-mouth {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14rpx;
+  height: 6rpx;
+  border-bottom: 2rpx solid #333;
+  border-radius: 0 0 50% 50%;
+ }
+ 
+ /* ========== 【下区域】趣味文案 ========== */
+ .text-area {
+  margin-top: 30rpx;
+  padding: 16rpx 40rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 40rpx;
+  border: 1rpx solid rgba(255, 140, 66, 0.15);
+  min-width: 300rpx;
+  text-align: center;
+ }
+ .loading-text {
+  font-size: 26rpx;
+  color: #666;
+  letter-spacing: 1rpx;
+  animation: textFade 0.3s ease;
+ }
+ 
+ /* ========== 关键帧动画定义 ========== */
+ 
+ /* 锅盖震动 */
+ @keyframes lidShake {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6rpx) rotate(-1deg); }
+  50% { transform: translateY(-3rpx) rotate(0deg); }
+  75% { transform: translateY(-6rpx) rotate(1deg); }
+ }
+ 
+ /* 气泡上升 */
+ @keyframes bubbleUp {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.6; }
+  50% { transform: translateY(-40rpx) scale(1.0); opacity: 0.8; }
+  100% { transform: translateY(-80rpx) scale(0.4); opacity: 0; }
+ }
+ 
+ /* 蒸汽袅袅 */
+ @keyframes steamRise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0.4; }
+  50% { transform: translateY(-50rpx) scaleX(1.5); opacity: 0.3; }
+  100% { transform: translateY(-100rpx) scaleX(2); opacity: 0; }
+ }
+ 
+ /* 食材弹跳（上下运动）*/
+ @keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-40rpx); }
+  60% { transform: translateY(-40rpx); }
+  80% { transform: translateY(-10rpx); }
+ }
+ 
+ /* 食材落地时 Q 弹压扁 + 回弹 */
+ @keyframes squish {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  15% { transform: scaleY(0.85) scaleX(1.08); }
+  30% { transform: scaleY(1.05) scaleX(0.97); }
+  45% { transform: scaleY(0.95) scaleX(1.03); }
+  60% { transform: scaleY(1) scaleX(1); }
+ }
+ 
+ /* 文案淡入 */
+ @keyframes textFade {
+  0% { opacity: 0; transform: translateY(6rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+ }

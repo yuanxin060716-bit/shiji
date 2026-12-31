@@ -1,0 +1,25 @@
+# Local WeChat projects and development credentials
+/project.private.config.json
+/project.config.json
+/config.local.js
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dependencies and generated files
+node_modules/
+miniprogram_npm/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+/tools/render.js
+/tools/style.js
+/tools/note.woff2
+/tools/xiaolai.ttf
+/tools/*.png

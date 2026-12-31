@@ -1,0 +1,150 @@
+<import src="../photo.wxml" />
+<include src="../journal.wxml" />
+<view class="sheet {{recipe ? 'with-dock' : ''}}">
+  <block wx:if="{{recipe}}">
+    <view class="dish-cover ruled">
+      <button class="row card-link" bindtap="openShareCard" aria-label="制作美食分享卡">
+        <image class="tiny" src="/images/album.svg" />做分享卡
+      </button>
+      <view wx:if="{{shot}}" class="saved-photo"><template is="photoSticker" data="{{shot: shot}}" /></view>
+      <image wx:elif="{{photo}}" class="snapshot sticker" mode="aspectFill" src="{{photo}}" />
+      <image wx:else class="dish-art sticker" mode="aspectFit" src="{{art}}" />
+      <view class="heading">{{name}}</view>
+      <view wx:if="{{inBook || recipe.friendName}}" class="byline hand">
+        <text wx:if="{{inBook}}">{{category}}</text><text wx:if="{{inBook && recipe.friendName}}"> · </text><text wx:if="{{recipe.friendName}}">来自 {{recipe.friendName}} 的厨房</text>
+      </view>
+    </view>
+    <view wx:if="{{recipe.time || recipe.difficulty || recipe.calories || recipe.matchRate}}" class="facts row">
+      <view class="fact" wx:if="{{recipe.time}}">
+        <view class="meta">用时</view><view class="number">{{recipe.time}}</view>
+      </view>
+      <view class="fact" wx:if="{{recipe.difficulty}}">
+        <view class="meta">难度</view><view class="number">{{recipe.difficulty}}</view>
+      </view>
+      <view class="fact" wx:if="{{recipe.calories}}">
+        <view class="meta">参考热量</view><view class="number">{{recipe.calories}}</view>
+      </view>
+      <view class="fact" wx:elif="{{recipe.matchRate}}">
+        <view class="meta">主料匹配</view><view class="number">{{recipe.matchRate}}%</view>
+      </view>
+    </view>
+    <view wx:else class="no-facts"></view>
+    <button wx:if="{{recipe.source}}" class="row source-link" bindtap="copySource">
+      <image class="tiny" src="/images/link.svg" /><text class="grow">{{platform}}{{recipe.source.author ? ' · ' + recipe.source.author : ''}}</text>复制原链接
+    </button>
+    <view class="paper history" wx:if="{{inBook && history.length}}">
+      <button class="spread" bindtap="toggleHistory">
+        <view class="row"><image class="tiny" src="/images/calendar.svg" />做过 {{history.length}} 次</view>
+        <text class="meta">{{expanded ? '收起' : '上次 ' + history[0].date + '  ›'}}</text>
+      </button>
+      <button wx:if="{{!expanded}}" class="record-link" data-index="0" bindtap="viewMeal">最近一餐 · 补记{{history[0].used ? ' / 已扣库存' : history[0].needs && history[0].needs.length ? ' / 核对库存' : ''}}{{friend ? history[0].homework ? ' / 我的作业' : ' / 交作业' : ''}} ›</button>
+      <block wx:if="{{expanded}}">
+        <view class="row memory" wx:for="{{history}}" wx:key="id" bindtap="viewMeal" data-index="{{index}}">
+          <image wx:if="{{item.shot}}" class="memory-photo" mode="aspectFill" src="{{item.shot.src}}" />
+          <view class="grow"><view class="meta">{{item.date}} <text class="gold" wx:if="{{item.rating}}">★ {{item.rating}}</text>{{item.homework ? ' · 已交作业' : ''}}</view><view class="prose">{{item.note || item.name}}</view></view>
+          <view class="chevron"></view>
+        </view>
+      </block>
+    </view>
+    <view class="paper recipe-paper bound">
+      <block wx:if="{{servings}}">
+        <view class="spread prep-head">
+          <view class="dish"><text class="mark">准备食材</text></view>
+          <view class="row servings">
+            <button data-index="-1" bindtap="changeServings" disabled="{{servings <= 1}}" aria-label="减少一人份"><image class="tiny" src="/images/minus.svg" /></button>
+            <view class="number">{{servings}} 人份</view>
+            <button data-index="1" bindtap="changeServings" disabled="{{servings >= 6}}" aria-label="增加一人份"><image class="tiny" src="/images/plus.svg" /></button>
+          </view>
+        </view>
+        <view class="row supply" wx:for="{{main}}" wx:key="name">
+          <text>{{item.name}}</text>
+          <view class="grow leader"></view>
+          <text class="number">{{item.amount}} {{item.unit}}</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="dish"><text class="mark">准备食材</text></view>
+        <view class="prose">{{ingredients || '这道菜还没有食材清单'}}</view>
+      </block>
+      <button class="missing" wx:if="{{stockError}}" bindtap="retryStock">库存读取失败，点此重试</button>
+      <view wx:if="{{stockNotes.length}}" class="stock-notes">
+        <view wx:for="{{stockNotes}}" wx:key="text" class="{{item.warning ? 'expired' : ''}}">
+          {{item.text}}<view wx:if="{{item.replacement}}">{{item.replacement}}</view>
+        </view>
+      </view>
+      <view class="seasoning" wx:if="{{servings}}">
+        <view class="meta">辅料和调味</view>
+        <view class="prose">{{pantry}}</view>
+      </view>
+      <view class="book-note" wx:if="{{inBook && recipe.note}}">
+        <view class="row"><image class="tiny" src="/images/pen.svg" />我的笔记</view>
+        <view class="prose">{{recipe.note}}</view>
+      </view>
+      <block wx:if="{{steps.length}}">
+        <view class="dish direction"><text class="mark">动手做</text></view>
+        <view class="step" wx:for="{{steps}}" wx:key="*this">
+          <view class="number">{{index + 1}}.</view>
+          <view class="grow prose">{{item}}</view>
+        </view>
+      </block>
+    </view>
+    <view class="dock social-dock" wx:if="{{social}}">
+      <button class="row social-action {{social.liked ? 'liked' : ''}}" bindtap="toggleLike" aria-label="{{social.liked ? '取消点赞' : '点赞'}}">
+        <image class="icon" src="{{social.liked ? '/images/heart.svg' : '/images/unlike.svg'}}" />{{social.likeCount}}
+      </button>
+      <button class="row social-action" bindtap="openComments" aria-label="查看留言">
+        <image class="icon" src="/images/comment.svg" />{{social.commentCount || '留言'}}
+      </button>
+      <button wx:if="{{saved}}" class="pill light" bindtap="openCopy">看我的版本</button>
+      <button wx:else class="pill light" bindtap="saveToMybook">偷到我的谱本</button>
+      <button class="pill" bindtap="logMeal">记一餐</button>
+    </view>
+    <view wx:else class="dock save-dock">
+      <button wx:if="{{inBook}}" class="pill light" bindtap="editRecipe">编辑菜谱</button>
+      <button wx:elif="{{saved}}" class="pill light" bindtap="goBack">已收入谱本，返回</button>
+      <button wx:else class="pill light" bindtap="saveToMybook">收入我的谱本</button>
+      <button wx:if="{{inBook || servings}}" class="pill" bindtap="logMeal"><image class="icon" src="/images/plus-white.svg" />记一餐</button>
+    </view>
+  </block>
+  <block wx:elif="{{chosen || soonOnly}}">
+    <view class="intro">
+      <view class="spread">
+        <view class="heading"><text class="mark">今天可以做</text></view>
+        <view class="tape">共 {{matchedRecipes.length}} 道</view>
+      </view>
+      <view class="chosen meta {{soonOnly ? 'expired' : ''}}" wx:if="{{chosen}}">{{soonOnly ? '' : '已选食材 · '}}{{chosen}}</view>
+    </view>
+    <view class="spread filters">
+      <button wx:for="{{tabs}}" wx:key="*this" class="{{filter === index ? 'active' : ''}}" data-index="{{index}}" bindtap="filterMatches">{{item}}</button>
+    </view>
+    <view class="paper matches bound">
+      <button wx:if="{{stockError}}" class="missing no-results" bindtap="retryStock">库存读取失败，点此重试</button>
+      <view wx:elif="{{!matchedRecipes.length && soonOnly && !filter}}" class="meta no-results">
+        {{chosen ? '还没有用到这些临期食材的做法' : '冰箱里暂时没有临期食材'}}
+        <button class="pill light" bindtap="openFridge">去冰箱选食材</button>
+      </view>
+      <view wx:elif="{{!matchedRecipes.length}}" class="meta no-results">这里暂时没有合适的菜，换个筛选看看吧</view>
+      <view wx:for="{{matchedRecipes}}" wx:key="id" class="book-row" data-index="{{index}}" bindtap="viewRecipeDetail" hover-class="pressed">
+        <image class="sticker thumb {{item.photo ? 'round-photo' : ''}}" src="{{item.art}}" mode="{{item.photo ? 'aspectFill' : 'aspectFit'}}" />
+        <view class="grow">
+          <view class="dish">{{item.name}}</view>
+          <view class="meta">{{item.source}}{{item.time ? ' · ' + item.time : ''}}</view>
+          <view wx:if="{{item.soon}}" class="missing expired">{{item.soon.names}} · {{item.soon.label}}</view>
+          <view class="{{item.ready ? 'ready' : 'missing'}}">{{item.hint}}</view>
+          <view class="missing expired" wx:if="{{item.expiredNames}}">{{item.expiredNames}}有过期批次，请丢弃</view>
+          <button wx:if="{{item.extraLabel}}" class="include" catchtap="includeStock" data-index="{{index}}">补选冰箱里的{{item.extraLabel}}</button>
+        </view>
+        <view class="chevron"></view>
+      </view>
+    </view>
+  </block>
+  <view class="blank ruled" wx:else>
+    <view class="sketch">
+      <image class="halo" src="/images/halo.svg" />
+      <image class="art" src="/images/bowl.svg" mode="aspectFit" />
+    </view>
+    <view class="heading">没能读到<text class="mark">这页菜谱</text></view>
+    <view class="meta">返回后再试一次吧</view>
+    <button class="pill" bindtap="goBack">返回</button>
+  </view>
+</view>

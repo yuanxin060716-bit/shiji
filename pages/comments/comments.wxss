@@ -1,0 +1,26 @@
+.discussion { padding-bottom: calc(252rpx + env(safe-area-inset-bottom)); }
+.dish-intro { padding: 34rpx 16rpx 52rpx; }
+.dish-intro .thumb { width: 184rpx; height: 168rpx; margin-right: 34rpx; }
+.dish-intro .meta { margin-top: 12rpx; font-size: 28rpx; }
+.messages { padding: 42rpx 36rpx 8rpx; }
+.title { padding-bottom: 26rpx; }
+.entry { border-top: 2rpx dashed #e2dbd1; padding: 12rpx 0 30rpx; }
+.avatar { width: 60rpx; height: 60rpx; margin-right: 16rpx; }
+.author { font-size: 30rpx; }
+.owner { margin-left: 14rpx; background: #f7ebce; color: #825532; padding: 4rpx 12rpx; font-size: 22rpx; border-radius: 14rpx; }
+.action { padding: 24rpx 4rpx 24rpx 32rpx; font-size: 26rpx; color: #906443; }
+.message { margin-left: 76rpx; font-size: 30rpx; line-height: 1.8; color: #69574c; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty-thread { padding: 40rpx 0 68rpx; text-align: center; }
+.empty-thread .sticker { width: 124rpx; height: 124rpx; margin: 0 auto 26rpx; transform: rotate(-8deg); }
+.note-end { margin-top: 26rpx; color: #87766a; font-size: 25rpx; }
+.compose { display: block; padding-left: 32rpx; padding-right: 32rpx; }
+.reply-target { font-size: 28rpx; color: #805d42; padding: 0 18rpx; }
+.reply-target button { padding: 18rpx 0 18rpx 32rpx; }
+.add-line .pill { min-height: 90rpx; font-size: 30rpx; padding: 0 38rpx; }
+.add-line input { padding: 0 28rpx; height: 90rpx; border-radius: 54rpx; border: 2rpx solid #e6dfd6; background: #fffefa; margin-right: 18rpx; font: inherit; font-size: 28rpx; }
+.blank .pill { margin-top: 40rpx; }
+.works { margin-bottom: 32rpx; padding: 32rpx 36rpx; }
+.work { display: flex; width: 100%; text-align: left; margin-top: 24rpx; }
+.work image { width: 128rpx; height: 128rpx; border: 6rpx solid white; border-radius: 26rpx; margin-right: 28rpx; transform: rotate(-6deg); }
+.work .grow { white-space: pre-wrap; overflow-wrap: anywhere; }
+.work .meta { margin-top: 10rpx; }

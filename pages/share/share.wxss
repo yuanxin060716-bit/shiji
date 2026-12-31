@@ -1,0 +1,27 @@
+page, .journal-nav { background: #fff; }
+.drawing-board { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; }
+.share-sheet, .card-area, .card-error, .card-action {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.share-sheet { flex: 1 0 auto; }
+.card-area { flex: 1 0 auto; width: 100%; padding: 32rpx 0; }
+.card-image {
+  display: block; width: 640rpx; border-radius: 32rpx;
+  box-shadow: 0 14rpx 54rpx rgba(91, 65, 37, .13), 0 1rpx 6rpx rgba(91, 65, 37, .07);
+}
+.card-error .pill { margin-top: 32rpx; }
+.card-actions {
+  display: flex; justify-content: center; position: sticky; bottom: 0;
+  width: 100%; padding: 32rpx 0 calc(42rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #fff 15%);
+}
+.card-action { margin: 0 42rpx; font-size: 28rpx; }
+.card-action[disabled] { background: transparent; color: #88776a; }
+.card-action .round { width: 108rpx; min-height: 108rpx; margin-bottom: 14rpx; }
+.card-action .recipe-round { background: #f6f2ed; }
+.card-action .round.included { background: #fbe3a3; }
+.card-action .icon { height: 48rpx; width: 48rpx; }
+@media (max-height: 620px) {
+  .card-area { padding: 12rpx 0; }
+  .card-actions { padding: 18rpx 0 calc(24rpx + env(safe-area-inset-bottom)); }
+}

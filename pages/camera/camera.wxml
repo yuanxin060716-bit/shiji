@@ -1,0 +1,64 @@
+<import src="../photo.wxml" />
+<include src="../journal.wxml" />
+<view class="studio">
+  <view wx:if="{{shot}}" class="develop">
+    <view class="photo-stage ruled">
+      <image class="accent" src="/images/doodles.svg" mode="aspectFit" />
+      <view class="large-print">
+        <template is="photoSticker" data="{{shot: shot}}" />
+      </view>
+    </view>
+    <view class="waiting" wx:if="{{busy}}">
+      <view class="dish">正在整理这道菜的做法</view>
+      <view class="row hand progress"><view class="note-star"></view>食物识别中…</view>
+      <button class="hand retry" bindtap="cancelScan">取消识别</button>
+    </view>
+    <block wx:else>
+      <view class="spread renew">
+        <button bindtap="retake">重新拍</button>
+        <button class="row" bindtap="chooseAlbum"><image class="tiny" src="/images/album.svg" />换照片</button>
+      </view>
+      <view class="heading">选一张<text class="mark">贴纸</text></view>
+      <view class="row variants">
+        <button wx:for="{{styles}}" wx:key="*this" class="variant {{index === selected ? 'picked' : ''}}" data-index="{{index}}" bindtap="pickStyle">{{item}}</button>
+      </view>
+      <view class="explain meta {{error ? 'warning' : ''}}">{{error || '自己写只在本机保存。点 AI 识菜会把照片发送给通义千问。'}}</view>
+      <view class="row ways">
+        <button class="pill light" bindtap="writePhoto"><image class="icon" src="/images/pen.svg" />自己写</button>
+        <button class="pill" bindtap="recognize"><view class="note-star"></view>{{error ? '重新识别' : 'AI 识菜'}}</button>
+      </view>
+    </block>
+  </view>
+  <view wx:elif="{{cameraError}}" class="blank ruled">
+    <view class="sketch">
+      <image class="halo" src="/images/halo.svg" />
+      <image class="art" src="/images/camera.svg" mode="aspectFit" />
+    </view>
+    <view class="heading"><text class="mark">暂时无法打开相机</text></view>
+    <view class="meta">请检查相机权限，或在手机微信里试试</view>
+    <button class="pill" open-type="openSetting" bindopensetting="retryCamera">检查相机权限</button>
+    <button class="hand retry row" bindtap="chooseAlbum"><image class="tiny" src="/images/album.svg" />从相册选一张</button>
+  </view>
+  <block wx:else>
+    <view class="frame">
+      <camera id="camera" flash="{{flash}}" device-position="back" class="lens" binderror="onCameraError">
+        <cover-view class="focus tl"></cover-view>
+        <cover-view class="focus tr"></cover-view>
+        <cover-view class="focus bl"></cover-view>
+        <cover-view class="focus br"></cover-view>
+      </camera>
+    </view>
+    <view class="guidance">
+      <view class="dish">把整道菜放进<text class="mark">取景框</text></view>
+      <view class="meta">光线亮一点，配料看得更清楚</view>
+    </view>
+    <view class="spread controls">
+      <button class="album" bindtap="chooseAlbum"><view class="round light"><image class="icon" src="/images/album.svg" /></view><view class="meta">相册</view></button>
+      <button class="pill shutter" aria-label="拍照识菜" bindtap="takePhoto"><image class="icon" src="/images/camera-white.svg" /></button>
+      <button class="album" aria-label="切换闪光灯" bindtap="toggleFlash">
+        <view class="round light"><image class="icon" src="{{flash === 'auto' ? '/images/flash-auto.svg' : flash === 'on' ? '/images/flash.svg' : '/images/flash-off.svg'}}" /></view>
+        <view class="meta">{{flash === 'auto' ? '自动' : flash === 'on' ? '闪光开' : '闪光关'}}</view>
+      </button>
+    </view>
+  </block>
+</view>

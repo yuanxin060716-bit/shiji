@@ -1,0 +1,267 @@
+@import "images/note.wxss";
+
+page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #41332e;
+  background: #f8f4ee;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+page, .hand, .shortcut, .pill, .dish, .heading {
+  font-family: ShijiNote, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+view, button, input { box-sizing: border-box; }
+button {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border-radius: 0;
+  line-height: 1.4;
+}
+button::after { border: 0; }
+.button-hover, .pressed { opacity: .68; transform: scale(.98); }
+.brand, .heading, .dish, .pill {
+  -webkit-text-stroke: .018em currentColor;
+}
+.sheet {
+  flex: 1 0 auto;
+  padding: 0 36rpx calc(54rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f4ee, #f4f3ef 68%, #f5f4f1);
+}
+.ruled, .paper-lines {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIzOCI+PHBhdGggZD0iTTAgMTguNWg2IiBzdHJva2U9IiM4NzcxNWIiIG9wYWNpdHk9Ii4xNSIgc3Ryb2tlLXdpZHRoPSIuOCIvPjwvc3ZnPg==");
+  background-size: 24rpx 76rpx;
+}
+.paper {
+  background-color: #fffefa;
+  border: 2rpx solid rgba(102, 77, 48, .11);
+  border-radius: 46rpx;
+  box-shadow: 0 7rpx 23rpx rgba(97, 70, 38, .035);
+}
+.row, .spread, .pill, .round, .dock { display: flex; align-items: center; }
+.spread { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.heading, .dish {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.heading { font-size: 51rpx; letter-spacing: 1rpx; }
+.dish { font-size: 38rpx; }
+.intro { padding: 50rpx 12rpx 40rpx; }
+.mark { position: relative; z-index: 0; display: inline-block; }
+.mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -3%;
+  right: -2%;
+  bottom: 7%;
+  height: 24%;
+  border-radius: 65% 33% 65% 30%;
+  background: #fbe3a3;
+  transform: rotate(-2deg);
+}
+.meta { color: #887a70; font-size: 26rpx; line-height: 1.7; letter-spacing: .035em; }
+.small { font-size: 24rpx; }
+.number { font-size: 32rpx; }
+.pill, .round {
+  justify-content: center;
+  border-radius: 999rpx;
+  background: #1c1918;
+  color: #fff;
+  min-height: 98rpx;
+  padding: 0 46rpx;
+  font-size: 33rpx;
+  letter-spacing: 1rpx;
+  flex-shrink: 0;
+}
+.round { width: 98rpx; padding: 0; }
+.light { background: #fff; color: #302722; box-shadow: 0 4rpx 16rpx rgba(64, 46, 14, .055); }
+.pill[disabled] { background: #e7e3de; color: #847a71; }
+.pill .icon { margin-right: 16rpx; }
+.icon { width: 42rpx; height: 42rpx; flex-shrink: 0; display: block; }
+.tiny { width: 32rpx; height: 32rpx; flex-shrink: 0; }
+.sticker { display: block; filter: drop-shadow(0 9rpx 6rpx rgba(61, 42, 17, .14)); }
+.dock {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  background: linear-gradient(transparent, #f5f4f1 24%);
+  padding: 54rpx 44rpx calc(32rpx + env(safe-area-inset-bottom));
+}
+.with-dock { padding-bottom: calc(212rpx + env(safe-area-inset-bottom)); }
+.tape {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  background: #eee4d5;
+  color: #715a4d;
+  border-radius: 8rpx;
+  transform: rotate(-3deg);
+  font-size: 27rpx;
+}
+.blank {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 76vh;
+}
+.blank .art { width: 298rpx; height: 300rpx; transform: rotate(-7deg); margin-bottom: 48rpx; }
+.sketch { position: relative; }
+.halo { position: absolute; top: -15%; left: -30%; width: 160%; height: 112%; }
+.blank .heading { font-size: 44rpx; }
+.blank .meta { margin: 16rpx 0 48rpx; font-size: 28rpx; }
+.book-row { display: flex; align-items: center; padding: 34rpx 0; }
+.book-row + .book-row { border-top: 2rpx dashed #e6e0d7; }
+.book-row .meta { margin-top: 10rpx; }
+.thumb { width: 132rpx; height: 132rpx; margin-right: 26rpx; flex-shrink: 0; transform: rotate(-6deg); }
+.chevron {
+  height: 17rpx;
+  width: 17rpx;
+  border-right: 4rpx solid #ad9c8e;
+  border-top: 4rpx solid #ad9c8e;
+  transform: rotate(45deg);
+  margin: 0 8rpx 0 18rpx;
+  flex-shrink: 0;
+}
+.note-end { text-align: center; margin-top: 42rpx; color: #958779; font-size: 26rpx; }
+
+.journal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8f4ee;
+  padding-bottom: 10px;
+  flex-shrink: 0;
+}
+.nav-line, .nav-back, .journal-notice, .veil, .panel-art, .progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-line { position: relative; }
+.nav-name { font-size: 35rpx; letter-spacing: 3rpx; -webkit-text-stroke: .016em currentColor; }
+.nav-back { position: absolute; left: 24rpx; width: 44px; height: 44px; }
+.nav-back .chevron {
+  width: 20rpx;
+  height: 20rpx;
+  border-color: #45372e;
+  border-radius: 2rpx;
+  transform: rotate(-135deg);
+}
+.journal-notice {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  top: 36%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 22rpx 36rpx;
+  border-radius: 48rpx;
+  width: max-content;
+  max-width: 84%;
+  color: white;
+  background: rgba(40, 32, 27, .94);
+  box-shadow: 0 8rpx 22rpx rgba(40, 32, 27, .12);
+  font-size: 29rpx;
+}
+.note-star {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+  background: #f3bc53;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  margin-right: 18rpx;
+}
+.veil, .shade { position: fixed; left: 0; right: 0; top: 0; bottom: 0; }
+.veil { z-index: 30; }
+.veil.scanning { z-index: 8; }
+.shade { background: rgba(54, 44, 34, .32); }
+.journal-panel {
+  position: relative;
+  width: 606rpx;
+  padding: 46rpx 42rpx 38rpx;
+  text-align: center;
+  box-shadow: 0 24rpx 80rpx rgba(51, 38, 17, .15);
+  animation: unfold .19s ease-out;
+}
+@keyframes unfold { from { opacity: 0; transform: translateY(18rpx); } }
+.bound { position: relative; }
+.bound::before, .patch {
+  content: "";
+  position: absolute;
+  top: -17rpx;
+  left: 50%;
+  width: 146rpx;
+  height: 38rpx;
+  border-radius: 4rpx;
+  background: repeating-linear-gradient(45deg, #f3d699, #f3d699 12rpx, #f8e4b6 12rpx, #f8e4b6 24rpx);
+  opacity: .85;
+  transform: translateX(-50%) rotate(-4deg);
+}
+.bound::before { width: 114rpx; height: 30rpx; top: -14rpx; opacity: .65; pointer-events: none; }
+.panel-art { margin: 0 0 26rpx; }
+.panel-art .sticker { width: 182rpx; height: 160rpx; transform: rotate(-6deg); }
+.panel-copy {
+  font-size: 30rpx;
+  color: #76665b;
+  margin-top: 24rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 23vh;
+  overflow-y: auto;
+}
+.field-line {
+  border-bottom: 2rpx dashed #dfd5c8;
+  min-height: 98rpx;
+  font-size: 30rpx;
+  color: #806e60;
+}
+.dish + .field-line { margin-top: 12rpx; }
+.field-line input {
+  padding: 0 8rpx;
+  margin-left: 26rpx;
+  font: inherit;
+  color: #423229;
+  height: 80rpx;
+  text-align: left;
+}
+.field-error { color: #a24f35; margin-top: 15rpx; font-size: 26rpx; }
+.panel-actions { margin-top: 42rpx; }
+.panel-actions .pill { flex: 1; min-height: 86rpx; font-size: 30rpx; padding: 0 18rpx; }
+.panel-actions .secondary { margin-right: 22rpx; color: #544437; background: #f1ede6; }
+.panel-actions .remove-action { background: #a44f39; }
+.progress {
+  margin-top: 40rpx;
+  background: #fff;
+  padding: 16rpx 34rpx;
+  border-radius: 42rpx;
+  box-shadow: 0 6rpx 18rpx rgba(64, 46, 14, .05);
+}
+.progress .note-star { animation: glow .9s infinite alternate; }
+@keyframes glow { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.1); } }
+
+/* 同一张照片在取景、谱本和详情里共用贴纸边缘。 */
+.photo-sticker { width: 100%; height: 100%; position: relative; transform: rotate(-6deg); }
+.photo-edge, .photo-image { position: absolute; display: block; }
+.photo-edge { top: 0; left: 0; width: 100%; height: 100%; background: #fff; }
+.photo-image { top: 4%; left: 4%; width: 92%; height: 92%; }
+.shape-round .photo-edge, .shape-round .photo-image { border-radius: 50%; }
+.shape-round .photo-edge::after {
+  content: ""; position: absolute; top: 1.5%; left: 1.5%; width: 97%; height: 97%;
+  border: 1px dashed #dacfc2; border-radius: 50%; box-sizing: border-box;
+}
+.shape-film .photo-edge { border-radius: 7%; }
+.shape-film .photo-image { height: 85%; border-radius: 5%; }
+.shape-film .patch { width: 38%; height: 10%; top: -4%; }

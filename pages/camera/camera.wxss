@@ -1,0 +1,56 @@
+.studio {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  padding: 28rpx 36rpx calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(#f8f4ee, #f4f3ef);
+}
+.frame {
+  flex: 1;
+  position: relative;
+  min-height: 480rpx;
+  background: #262321;
+  overflow: hidden;
+  border-radius: 58rpx;
+}
+.lens { position: absolute; width: 100%; height: 100%; border-radius: 58rpx; }
+.focus { position: absolute; width: 62rpx; height: 62rpx; border: 6rpx solid #fff; }
+.tl { left: 10%; top: 15%; border-right: 0; border-bottom: 0; border-radius: 24rpx 0 0 0; }
+.tr { right: 10%; top: 15%; border-left: 0; border-bottom: 0; border-radius: 0 24rpx 0 0; }
+.bl { left: 10%; bottom: 15%; border-right: 0; border-top: 0; border-radius: 0 0 0 24rpx; }
+.br { right: 10%; bottom: 15%; border-left: 0; border-top: 0; border-radius: 0 0 24rpx 0; }
+.guidance { text-align: center; padding: 44rpx 0 56rpx; }
+.guidance .meta { margin-top: 12rpx; font-size: 26rpx; }
+.controls { padding: 0 52rpx; }
+.round { width: 108rpx; min-height: 108rpx; }
+.shutter { width: 174rpx; min-height: 120rpx; }
+.shutter .icon { width: 60rpx; height: 60rpx; margin: 0; }
+.waiting { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.waiting .dish { text-align: center; }
+.blank .art { box-sizing: border-box; padding: 48rpx; }
+.retry { margin-top: 28rpx; padding: 12rpx 46rpx; }
+
+.album .meta { margin-top: 8rpx; color: #756559; font-size: 24rpx; }
+.shutter { margin-bottom: 46rpx; }
+.retry .tiny, .renew .tiny { margin-right: 10rpx; }
+.develop { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.photo-stage { flex: 1; position: relative; min-height: 440rpx; width: 100%; display: flex; align-items: center; justify-content: center; }
+.accent { position: absolute; pointer-events: none; width: 96%; height: 94%; }
+.large-print { width: 446rpx; height: 446rpx; margin: 64rpx 0; }
+.renew { width: 100%; margin: 0 0 26rpx; color: #7c6657; font-size: 28rpx; }
+.renew button { padding: 20rpx 24rpx; }
+.develop .heading { font-size: 44rpx; }
+.variants { margin: 36rpx 0; padding: 8rpx; background: #eae5dc; border-radius: 60rpx; }
+.variant { min-width: 160rpx; padding: 18rpx 28rpx; color: #79665b; font-size: 29rpx; }
+.variant.picked { color: #392d26; background: #fffdf8; border-radius: 50rpx; box-shadow: 0 4rpx 12rpx #493c2c12; }
+.explain { font-size: 25rpx; margin: 8rpx 26rpx 34rpx; max-width: 540rpx; min-height: 84rpx; }
+.warning { color: #a24f35; }
+.ways { width: 100%; }
+.ways .pill { flex: 1; padding: 0 24rpx; }
+.ways .pill + .pill { flex: 1.24; margin-left: 24rpx; }
+@media (max-height: 680px) {
+  .large-print { width: 346rpx; height: 346rpx; margin: 42rpx 0; }
+  .renew { margin-bottom: 6rpx; }
+  .variants { margin: 24rpx 0; }
+  .explain { margin: 0 22rpx 20rpx; }
+}

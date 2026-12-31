@@ -1,0 +1,61 @@
+const {chromium}=require('playwright'), {pathToFileURL}=require('url'), assert=require('assert').strict
+const w=__dirname
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true})
+ try{
+ const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1})
+ page.setDefaultTimeout(3000)
+ const problems=[]
+ page.on('pageerror',e=>problems.push(e.message))
+ page.on('request',r=>{if(/^https?:/.test(r.url()))problems.push('Unexpected request')})
+ const url=pathToFileURL(process.argv[2]||w+'/interactive.html').href
+ await page.goto(url+'#cook')
+ const f=page.frameLocator('iframe')
+ const click=(act,n=0)=>f.locator('[data-act="'+act+'"]').nth(n).click()
+ const has=async text=>assert((await f.locator('body').innerText()).includes(text),text)
+ const frame=()=>page.frames()[1]
+ const capture=async key=>{await frame().evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});await page.waitForTimeout(140);await frame().locator('html').screenshot({path:w+'/'+key+'.png'})}
+ await has('番茄炒蛋')
+ await has('2 人份')
+ await click('changeServings',0)
+ await has('1 人份')
+ await has('1 个')
+ assert(await f.locator('[data-act="changeServings"]').nth(0).isDisabled())
+ await click('changeServings',1)
+ await click('changeServings',1)
+ await has('3 人份')
+ await has('6 个')
+ await has('30 毫升')
+ await click('saveToMybook')
+ await page.selectOption('select','mybook')
+ await click('viewRecipe')
+ await has('3 人份')
+ await has('倒回鸡蛋')
+ assert(!(await f.locator('body').innerText()).includes('匹配'))
+ await page.selectOption('select','match')
+ await f.locator('[data-act=viewRecipeDetail]').filter({hasText:'番茄牛腩'}).click()
+ await has('番茄牛腩'); await has('牛肉请核对单位和用量')
+ await page.selectOption('select','match')
+ await capture('match-screen')
+ await f.locator('[data-act=viewRecipeDetail]').filter({hasText:'番茄炒蛋'}).click()
+ for (const [width,height] of [[320,568],[390,844],[430,932]]){
+  await page.setViewportSize({width,height})
+  await page.selectOption('select','match')
+  await f.locator('[data-act=viewRecipeDetail]').filter({hasText:'番茄炒蛋'}).click()
+  await frame().evaluate(()=>document.fonts.ready)
+  assert(await frame().evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.waitForTimeout(170)
+  await page.evaluate(()=>document.querySelector('select').style.display='none')
+  await page.screenshot({path:w+'/serving'+width+'.png'})
+  await frame().evaluate(()=>scrollTo(0,document.body.scrollHeight))
+  assert(await frame().evaluate(()=>{const steps=document.querySelectorAll('.step');return steps[steps.length-1].getBoundingClientRect().bottom<document.querySelector('.dock .pill').getBoundingClientRect().top}))
+  await page.screenshot({path:w+'/howto'+width+'.png'})
+  await page.evaluate(()=>document.querySelector('select').style.display='')
+ }
+ await page.selectOption('select','mybook')
+ await click('viewRecipe',2)
+ await has('番茄蛋汤');await has('动手做')
+ assert.deepEqual(problems,[])
+ console.log('PASS offline controls and ingredient scaling, save and reopen, long steps & controls clear on three screens')
+ }finally{await browser.close()}
+})()

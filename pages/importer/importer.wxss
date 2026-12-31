@@ -1,0 +1,15 @@
+.intro .meta { margin-top: 12rpx; }
+.tomatoes { width: 146rpx; height: 148rpx; transform: rotate(8deg); }
+.import-paper { margin-top: 20rpx; padding: 36rpx; }
+.paste { background: #f9eacb; color: #684728; padding: 12rpx 26rpx; border-radius: 44rpx; }
+.paste .tiny { margin-right: 10rpx; }
+.import-paper textarea {
+  width: 100%; box-sizing: border-box; display: block; overflow-wrap: anywhere;
+  height: 215rpx; max-height: 260rpx; margin-top: 26rpx; padding: 22rpx; border-radius: 24rpx;
+  font: inherit; font-size: 30rpx; line-height: 1.75; background: #f8f4ed;
+}
+.extra { margin-top: 30rpx; }
+.extra textarea { height: 166rpx; }
+.hint, .error { margin-top: 22rpx; }
+.error { color: #a04b31; }
+.import-dock .light { margin-right: 22rpx; }

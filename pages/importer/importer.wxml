@@ -1,0 +1,29 @@
+<include src="../journal.wxml" />
+<view class="sheet with-dock">
+  <view class="intro spread ruled">
+    <view>
+      <view class="heading">把<text class="mark">好吃的</text>记下来</view>
+      <view class="meta">支持小红书、抖音和 B 站</view>
+    </view>
+    <image class="sticker tomatoes" src="/images/tomatoes.png" mode="aspectFit" />
+  </view>
+  <view class="paper bound import-paper">
+    <view class="spread">
+      <label class="dish" for="share-link">教程链接</label>
+      <button class="row paste" bindtap="pasteLink" disabled="{{busy}}"><image class="tiny" src="/images/link.svg" />粘贴</button>
+    </view>
+    <textarea id="share-link" data-field="share" bindinput="typeImport" value="{{share}}" disabled="{{busy}}" maxlength="3000" placeholder="点「分享」→「复制链接」，把链接或整段分享文案粘贴到这里" />
+    <view class="error" wx:if="{{error}}" aria-role="alert">{{error}}</view>
+    <view class="hint meta" wx:if="{{offline}}">离线预览可导入番茄肥牛饭示例。其他链接请使用本地服务，或在下方补充做法。</view>
+    <view class="hint meta" wx:else>点生成后才会读取公开正文和画面字幕。没有字幕的口播教程，可在下方补充做法。</view>
+  </view>
+  <view class="paper import-paper extra">
+    <label class="dish" for="share-text">补充做法 <text class="meta">选填</text></label>
+    <textarea id="share-text" data-field="text" bindinput="typeImport" value="{{text}}" disabled="{{busy}}" maxlength="8000" placeholder="粘贴作者的食材、步骤或字幕。填写后直接用这些文字整理，不读取视频。" />
+  </view>
+  <view class="note-end">{{busy ? '读取视频字幕可能需要 1 至 2 分钟' : '保存菜谱后，可在详情页复制原链接'}}</view>
+  <view class="dock import-dock">
+    <button wx:if="{{busy}}" class="pill light" bindtap="cancelImport">取消</button>
+    <button class="pill grow" bindtap="generate" disabled="{{busy}}">{{busy ? '正在整理教程…' : '生成菜谱草稿'}}</button>
+  </view>
+</view>

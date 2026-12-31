@@ -1,0 +1,60 @@
+<include src="../journal.wxml" />
+<view class="sheet">
+  <view wx:if="{{friend}}" class="profile ruled row">
+    <image class="sticker portrait" src="{{friend.avatar}}" mode="aspectFit" />
+    <view class="grow">
+      <view class="heading"><text class="mark">{{friend.name}}的厨房</text></view>
+      <view class="meta">{{friend.bio}}</view>
+      <view class="meta small">示例好友 · {{friendsRecipes.length}} 道拿手菜</view>
+    </view>
+  </view>
+  <view wx:else class="intro">
+    <view class="spread">
+      <view class="heading"><text class="mark">好友的拿手菜</text></view>
+      <view class="tape">共 {{friendsRecipes.length}} 道</view>
+    </view>
+    <view class="meta hint">示例好友 · 点赞、作业和留言仅本机可见</view>
+    <view class="row tabs">
+      <button wx:for="{{tabs}}" wx:key="*this" class="tab {{filter === index ? 'active' : ''}}" data-index="{{index}}" bindtap="chooseTab">{{item}}</button>
+    </view>
+  </view>
+  <view class="paper recipe-card" wx:for="{{friendsRecipes}}" wx:key="recipeId">
+    <view class="spread author" wx:if="{{!friend}}">
+      <button class="row" bindtap="viewKitchen" data-index="{{index}}">
+        <image src="{{item.avatar}}" class="avatar sticker" mode="aspectFit" />{{item.friendName}}的厨房<view class="chevron"></view>
+      </button>
+      <button class="row small" bindtap="viewKitchen" data-index="{{index}}">去串门</button>
+    </view>
+    <view class="row feature paper-lines" bindtap="viewRecipe" data-index="{{index}}" hover-class="pressed">
+      <image class="sticker plate" src="{{item.art}}" mode="aspectFit" />
+      <view class="grow">
+        <view class="dish">{{item.dishName}}</view>
+        <view class="meta">{{item.time}} · {{item.difficulty}}</view>
+        <view class="meta" wx:if="{{item.calories}}">{{item.calories}}</view>
+        <view class="meta" wx:else>{{item.servings}} 人份</view>
+        <view class="detail-link row">查看做法<view class="chevron"></view></view>
+      </view>
+    </view>
+    <view class="caption">{{item.caption}}</view>
+    <button wx:if="{{item.homeworkCount}}" class="work" data-index="{{index}}" bindtap="openComments">我交过 {{item.homeworkCount}} 份作业 · 看成品 ›</button>
+    <button wx:elif="{{item.saved}}" class="work" data-index="{{index}}" bindtap="stealRecipe">做过这道菜？记一餐，交作业 ›</button>
+    <view class="row actions">
+      <button class="react row {{item.liked ? 'liked' : ''}}" bindtap="toggleLike" data-index="{{index}}" aria-label="{{item.liked ? '取消点赞' : '点赞'}}{{item.dishName}}">
+        <image src="{{item.liked ? '/images/heart.svg' : '/images/unlike.svg'}}" />{{item.likeCount}}
+      </button>
+      <button class="react row" bindtap="openComments" data-index="{{index}}" aria-label="查看{{item.dishName}}的留言">
+        <image src="/images/comment.svg" />{{item.commentCount || '留言'}}
+      </button>
+      <button class="pill steal {{item.saved ? 'saved' : ''}}" bindtap="stealRecipe" data-index="{{index}}">
+        <image class="tiny" wx:if="{{!item.saved}}" src="/images/plus-white.svg" />{{item.saved ? '看我的版本' : '偷菜谱'}}
+      </button>
+    </view>
+  </view>
+  <view class="paper bound vacant" wx:if="{{!friendsRecipes.length}}">
+    <image class="sticker plate" src="/images/croissant.png" mode="aspectFit" />
+    <view class="dish">{{filter === 1 ? '还没有点过赞' : '还没收下好友的菜'}}</view>
+    <view class="meta">{{filter === 1 ? '点一下菜谱下方的爱心，就能在这里找到它' : '点「偷菜谱」，给自己留一份可以编辑的做法'}}</view>
+    <button class="pill" bindtap="chooseTab" data-index="0">看看全部菜谱</button>
+  </view>
+  <view class="note-end hand" wx:else>今天的拿手菜就到这里啦</view>
+</view>

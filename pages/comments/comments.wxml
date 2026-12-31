@@ -1,0 +1,54 @@
+<include src="../journal.wxml" />
+<view class="sheet discussion" wx:if="{{recipe}}">
+  <view class="row ruled dish-intro">
+    <image class="sticker thumb" src="{{art}}" mode="aspectFit" />
+    <view class="grow">
+      <view class="heading">{{recipe.dishName}}</view>
+      <view class="meta">来自 {{recipe.friendName}} 的厨房</view>
+    </view>
+  </view>
+  <view class="paper works" wx:if="{{homework.length}}">
+    <view class="spread"><view class="dish"><text class="mark">我的作业</text></view><text class="meta">仅本机可见</text></view>
+    <button class="row work" wx:for="{{homework}}" wx:key="id" bindtap="manageWork" data-index="{{index}}">
+      <image class="sticker" src="{{item.photo}}" mode="aspectFill" />
+      <view class="grow">{{item.message || '我也做了这道菜'}}<view class="meta">管理这份作业 ›</view></view>
+    </button>
+  </view>
+  <view class="paper bound messages">
+    <view class="spread title">
+      <view class="dish"><text class="mark">厨房留言</text></view>
+      <view class="meta">共 {{comments.length}} 条</view>
+    </view>
+    <view class="entry" wx:for="{{comments}}" wx:key="id">
+      <view class="row">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFit" />
+        <view class="grow author">
+          {{item.author}}<text wx:if="{{item.author === recipe.friendName}}" class="owner">主厨</text>
+          <text wx:if="{{item.replyTo}}" class="meta"> 回复 {{item.replyTo}}</text>
+        </view>
+        <button class="small action" wx:if="{{item.mine}}" data-index="{{index}}" bindtap="removeComment">删除</button>
+        <button class="small action" wx:else data-index="{{index}}" bindtap="reply">回复</button>
+      </view>
+      <view class="message">{{item.text}}</view>
+    </view>
+    <view class="empty-thread" wx:if="{{!comments.length}}">
+      <image class="sticker" src="/images/bowl.svg" mode="aspectFit" />
+      <view class="meta">还没人留言，写下你的做菜心得吧</view>
+    </view>
+  </view>
+  <view class="note-end">示例好友 · 新留言只在本机可见</view>
+  <view class="dock compose" wx:if="{{!panel}}">
+    <view wx:if="{{replyTo}}" class="spread reply-target">
+      <text>回复 {{replyTo}}</text>
+      <button class="small" bindtap="cancelReply">取消回复</button>
+    </view>
+    <view class="row add-line">
+      <input class="grow" id="message" data-field="comment" value="{{text}}" focus="{{focus}}" placeholder="{{replyTo ? '写下你的回复' : '这道菜，你有什么小窍门？'}}" maxlength="180" bindinput="typeComment" bindconfirm="postComment" confirm-type="send" cursor-spacing="28" />
+      <button class="pill" bindtap="postComment">{{replyTo ? '回复' : '留言'}}</button>
+    </view>
+  </view>
+</view>
+<view wx:else class="sheet blank">
+  <view class="dish">没找到这道菜</view>
+  <button class="pill" bindtap="goBack">返回</button>
+</view>
