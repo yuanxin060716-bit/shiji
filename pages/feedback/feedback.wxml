@@ -1,0 +1,31 @@
+<include src="../journal.wxml" />
+<view class="sheet feedback-sheet">
+  <view wx:if="{{number}}" class="paper bound receipt">
+    <image src="/images/check.svg" class="icon" />
+    <view class="heading"><text class="mark">谢谢你的反馈</text></view>
+    <view class="message">已在食记的 GitHub 仓库创建 Issue #{{number}}。可以复制链接，查看后续回复。</view>
+    <button class="pill" bindtap="goBack">完成</button>
+    <button class="copy-issue" bindtap="copyIssue">复制反馈链接</button>
+  </view>
+  <block wx:else>
+    <view class="spread intro">
+      <view class="heading"><text class="mark">哪里不好用？</text></view>
+      <text class="tape">{{source}}</text>
+    </view>
+    <view wx:if="{{offline}}" class="paper bound receipt">
+      <view class="dish">当前是离线预览</view>
+      <view class="message">请先在电脑上启动食记本机服务，再打开反馈页填写。离线文件不会发送数据。</view>
+      <button class="pill" bindtap="submitFeedback">打开本机反馈页</button>
+    </view>
+    <block wx:else>
+      <view class="paper bound entry">
+        <label class="dish" for="feedback-text">问题或建议</label>
+        <textarea class="ruled" id="feedback-text" aria-label="问题或建议" value="{{text}}" bindinput="typeFeedback" maxlength="500" disabled="{{busy}}" cursor-spacing="44" placeholder="你做了什么？遇到了什么问题？也可以说说希望怎么改。" />
+        <view class="meta count">{{text.length}} / 500</view>
+      </view>
+      <view class="message">提交后，页面名称和反馈内容会在食记的 GitHub 仓库公开。请勿填写姓名、电话等个人信息。</view>
+      <view wx:if="{{error}}" class="field-error" aria-role="alert">{{error}}</view>
+      <button class="pill submit" disabled="{{busy}}" bindtap="submitFeedback">{{busy ? '正在提交…' : '公开提交反馈'}}</button>
+    </block>
+  </block>
+</view>

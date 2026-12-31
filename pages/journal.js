@@ -23,6 +23,11 @@ module.exports = function journal(title, page) {
       else wx.reLaunch({ url: '/pages/index/index' })
     },
 
+    openFeedback() {
+      const source = this.data.friend ? title : this.data.navTitle
+      wx.navigateTo({ url: '/pages/feedback/feedback?from=' + encodeURIComponent(source) })
+    },
+
     notify(text) {
       clearTimeout(this.noticeTimer)
       this.setData({ notice: text })

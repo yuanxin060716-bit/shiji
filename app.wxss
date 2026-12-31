@@ -152,6 +152,7 @@ button::after { border: 0; }
 .nav-line { position: relative; }
 .nav-name { font-size: 35rpx; letter-spacing: 3rpx; -webkit-text-stroke: .016em currentColor; }
 .nav-back { position: absolute; left: 24rpx; width: 44px; height: 44px; }
+.nav-feedback { position: absolute; left: calc(24rpx + 44px); width: 44px; height: 44px; font-size: 27rpx; color: #76523a; }
 .nav-back .chevron {
   width: 20rpx;
   height: 20rpx;

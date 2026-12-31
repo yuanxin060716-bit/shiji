@@ -20,6 +20,12 @@
 
 想试试收藏教程，可以从预览菜单进入「链接导入」，用预填的番茄肥牛饭示例生成草稿。核对食材和做法后再保存，菜谱详情里会保留作者和原链接。
 
+## 使用反馈
+
+启动[本机反馈服务](local-import/README.md#使用反馈)后，在[本机预览](http://127.0.0.1:18746/)或微信开发者工具中点页面顶部的「反馈」。写下问题或建议，点「公开提交反馈」。服务会在[食记 Issues](https://github.com/yuanxin060716-bit/shiji/issues) 创建一条公开记录，返回编号和可复制的链接。提交人无需登录 GitHub。
+
+只发送页面名称和填写的文字，请勿填写个人信息。离线 HTML 需要转到已启动的本机服务才能提交。手机端和外部用户需要另行部署 HTTPS 接口。
+
 ## 体验版与小程序
 
 - **离线体验版**使用示例数据，刷新后重置。拍照识别和链接导入使用模拟结果，好友厨房展示示例互动。
@@ -56,9 +62,10 @@ node tools/five-tests.cjs
 node tools/inventory-tests.cjs
 node tools/diary-tests.cjs
 node tools/import-tests.cjs
+node tools/feedback-tests.cjs
 ```
 
-浏览器交互测试另外使用本机 Edge、Playwright 和 sharp，可运行 `node tools/five-ui.cjs`。已编译的手写字体随小程序保存，授权说明见 [字体许可](tools/xiaolai-OFL.txt)。只有重新裁剪字体时才需要将小赖字体 3.126 原文件放到 `tools/xiaolai.ttf` 并安装 Python 的 fonttools 和 brotli。
+浏览器交互测试另外使用本机 Edge、Playwright 和 sharp，可运行 `node tools/five-ui.cjs` 和 `node tools/feedback-ui.cjs`。反馈测试会拦截提交请求，不会创建真实 Issue。已编译的手写字体随小程序保存，授权说明见 [字体许可](tools/xiaolai-OFL.txt)。只有重新裁剪字体时才需要将小赖字体 3.126 原文件放到 `tools/xiaolai.ttf` 并安装 Python 的 fonttools 和 brotli。
 
 ## 许可和素材
 

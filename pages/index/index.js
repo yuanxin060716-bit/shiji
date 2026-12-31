@@ -82,6 +82,10 @@ Page({
     wx.navigateTo({ url: '/pages/calendar/calendar?quick=1' })
   },
 
+  openFeedback: function () {
+    wx.navigateTo({ url: '/pages/feedback/feedback' })
+  },
+
   goToCamera: function () {
     wx.navigateTo({ url: '/pages/camera/camera' })
   },

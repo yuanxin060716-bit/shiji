@@ -1,6 +1,7 @@
 <view class="home">
   <view class="row brand hand" style="padding-top: {{top}}px; height: {{barHeight}}px">
     <image class="logo" src="/images/bowl.svg" /><text>食记</text>
+    <button class="row home-feedback" bindtap="openFeedback"><image class="tiny" src="/images/comment.svg" />反馈</button>
   </view>
   <view class="cover">
     <view class="spread masthead">

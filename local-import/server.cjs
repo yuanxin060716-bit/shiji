@@ -5,6 +5,9 @@ const os = require('node:os')
 const path = require('node:path')
 const { promisify } = require('node:util')
 const { shareLink, recipeDraft } = require('../pages/importer/recipe')
+const { submitFeedback } = require('./feedback.cjs')
+const feedbackToken = process.env.SHIJI_GITHUB_TOKEN
+delete process.env.SHIJI_GITHUB_TOKEN
 const run = promisify(require('node:child_process').execFile)
 const host = '127.0.0.1:18746'
 const agent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
@@ -196,9 +199,23 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
     return res.end(html)
   }
-  if (req.method !== 'POST' || req.url !== '/import') return reply(404, {})
+  if (req.method !== 'POST' || !['/import', '/feedback'].includes(req.url)) return reply(404, {})
   if ((req.headers.origin && req.headers.origin !== 'http://' + host) ||
       !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return reply(403, {})
+  if (req.url === '/feedback') {
+    try {
+      req.setEncoding('utf8')
+      let body = ''
+      for await (const chunk of req) {
+        body += chunk
+        if (body.length > 4096) return reply(413, {})
+      }
+      const { status, number } = await submitFeedback(JSON.parse(body), feedbackToken)
+      return reply(status, { number })
+    } catch {
+      return reply(400, {})
+    }
+  }
   if (running) return reply(409, { error: '正在整理另一份菜谱，请稍后重试' })
   running = true
   const cancel = new AbortController()

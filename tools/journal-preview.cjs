@@ -1,6 +1,7 @@
 const fs=require('fs'),w=__dirname,read=f=>fs.readFileSync(f,'utf-8').replace(/\r\n/g,'\n')
 const base=read(w+'/journal-html.cjs')
 const menu={index:['首页','index'],camera:['拍照识菜','camera'],sticker:['照片贴纸','camera'],review:['核对菜谱','editor'],waiting:['识别中','camera'],dish2:['菜谱详情','result'],share:['美食分享卡','share'],mybook:['我的谱本','mybook'],importer:['链接导入','importer'],calendar:['美食日历','calendar'],meal:['这一餐','meal'],editor:['手写菜谱','editor'],note:['做菜笔记','result'],fridge:['我的冰箱','fridge'],match:['冰箱配菜','result'],hall:['好友厨房','hall'],friend:['好友主页','hall'],comments:['厨房留言','comments'],'empty-fridge':['冰箱空页','fridge'],'empty-book':['谱本空页','mybook'],add:['添加食材','fridge'],scan:['确认录入','fridge'],permission:['相机提示','camera'],unavailable:['菜谱异常','result']}
+menu.feedback=['使用反馈','feedback']
 const all={},styles={},files={}
 for(const [id,[label,name]] of Object.entries(menu)){
  const f='pages/'+name+'/'+name
@@ -13,6 +14,9 @@ files['example-cover']=read(w+'/example-cover.txt').trim()
 const code=[]
 for(const name of Object.keys(styles)){
  let src=read('pages/'+name+'/'+name+'.js')
+ if(name==='feedback'){
+   src=src.replace("require('../../config.local.js').feedbackUrl || ", '').replace('wx.request(', 'feedbackPreview(')
+ }
  if(name==='importer'){
    const recipe=read('pages/importer/recipe.js').replace('module.exports = { shareLink, recipeDraft }','')
      .replace("require('../ingredients')",'ingredientTools')

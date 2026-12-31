@@ -16,6 +16,17 @@ function demoRecipe(){
 }
 const exampleShare='这碗番茄肥牛饭，香到失去理智！ 10分钟有手就会速成... https://xhslink.com/o/7TqqMohxk0I 【小红书】'
 const getCurrentPages=()=>[...stack,active]
+async function feedbackPreview(o){
+  const owner=active
+  try{
+    const response=await fetch('/feedback',{method:'POST',headers:o.header,body:JSON.stringify(o.data),signal:AbortSignal.timeout(o.timeout)})
+    const data=await response.json()
+    if(owner===active)o.success({statusCode:response.status,data})
+  }catch{
+    if(owner===active)o.fail()
+  }
+  if(owner===active)draw()
+}
 function importPreview(o){
   const owner=active
   const control=new AbortController()
@@ -217,6 +228,10 @@ function openPage(key,options={},push=true,channel){
   }
   p.getOpenerEventChannel=()=>channel
   p.onLoad?.(options)
+  if(a.name==='feedback'&&location.origin!=='http://127.0.0.1:18746'){
+    p.setData({offline:true})
+    p.submitFeedback=()=>window.open('http://127.0.0.1:18746/#feedback?from='+encodeURIComponent(p.data.source),'_blank','noopener,noreferrer')
+  }
   const realStore=store
   if(a.scratch)store=a.scratch
   p.onShow?.()
@@ -259,8 +274,8 @@ function draw(y=0) {
     .fridge-picker input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
   </style>`)
   const fit=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
-  body.querySelectorAll('textarea').forEach(fit)
-  body.fonts.ready.then(()=>body.querySelectorAll('textarea').forEach(fit))
+  body.querySelectorAll('textarea:not(#feedback-text)').forEach(fit)
+  body.fonts.ready.then(()=>body.querySelectorAll('textarea:not(#feedback-text)').forEach(fit))
   body.documentElement.scrollTop=y
   if(a.name==='comments'&&a.p.data.focus)body.querySelector('#message')?.focus({preventScroll:true})
   body.onclick=event=>{
@@ -279,6 +294,12 @@ function draw(y=0) {
   }
 body.oninput=event=>{
     const input=event.target
+    if(a.name==='feedback'){
+      a.p.typeFeedback({detail:{value:input.value}})
+      body.querySelector('.count').textContent=input.value.length+' / 500'
+      body.querySelector('.field-error')?.remove()
+      return
+    }
     if(a.name==='comments'){a.p.typeComment({detail:{value:input.value}});return}
     if(a.name==='meal'){
       if(input.tagName==='TEXTAREA')fit(input)
@@ -334,4 +355,5 @@ body.oninput=event=>{
   }
 
 }
-start(location.hash==='#fridge'?'fridge':location.hash==='#meal'?'meal':location.hash==='#importer'?'importer':location.hash==='#calendar'?'calendar':location.hash==='#share'?'share':location.hash==='#hall'?'hall':location.hash==='#photo'?'camera':location.hash==='#book'?'mybook':location.hash==='#cook'?'cook':location.hash==='#match'?'match':'index')
+if(location.hash.startsWith('#feedback?'))openPage('feedback',{from:new URLSearchParams(location.hash.slice(10)).get('from')},false)
+else start(location.hash==='#fridge'?'fridge':location.hash==='#meal'?'meal':location.hash==='#importer'?'importer':location.hash==='#calendar'?'calendar':location.hash==='#share'?'share':location.hash==='#hall'?'hall':location.hash==='#photo'?'camera':location.hash==='#book'?'mybook':location.hash==='#cook'?'cook':location.hash==='#match'?'match':'index')

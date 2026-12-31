@@ -20,8 +20,8 @@ if(name==='label')args+=' for="'+safe(a.for)+'"'
      : '<select'+field+'>'+a.range.map((v,i)=>'<option value="'+i+'"'+(i==a.value?' selected':'')+'>'+safe(v)+'</option>').join('')+'</select>'
    return '<div'+args+'>'+inner+input+'</div>'
  }
- if(name==='textarea')return '<textarea'+args+' id="'+safe(a.id)+'" data-field="'+safe(a['data-field'])+'" placeholder="'+safe(a.placeholder||'')+'">'+safe(a.value||'')+'</textarea>'
  if(a.maxlength>0)args+=' maxlength="'+Number(a.maxlength)+'"'
+ if(name==='textarea')return '<textarea'+args+' id="'+safe(a.id)+'" data-field="'+safe(a['data-field'])+'" placeholder="'+safe(a.placeholder||'')+'">'+safe(a.value||'')+'</textarea>'
  if(name==='input')return '<input'+args+' id="'+safe(a.id)+'" data-field="'+safe(a['data-field'])+'" inputmode="'+(a.type==='number'?'numeric':'text')+'" placeholder="'+safe(a.placeholder||'')+'" value="'+safe(a.value)+'">'
 
  if(name==='image')return '<img'+args+' data-src="'+safe(a.src)+'" data-mode="'+a.mode+'">'

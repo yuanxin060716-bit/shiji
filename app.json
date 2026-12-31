@@ -11,7 +11,8 @@
     "pages/share/share",
     "pages/calendar/calendar",
     "pages/meal/meal",
-    "pages/importer/importer"
+    "pages/importer/importer",
+    "pages/feedback/feedback"
   ],
   "window": {
     "navigationBarTitleText": "食记",

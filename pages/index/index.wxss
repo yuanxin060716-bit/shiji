@@ -6,6 +6,8 @@
 }
 .brand { box-sizing: content-box; padding-left: 46rpx; font-size: 44rpx; letter-spacing: 4rpx; }
 .logo { width: 66rpx; height: 64rpx; margin-right: 10rpx; }
+.home-feedback { margin-left: auto; margin-right: 110px; height: 44px; padding: 0 10rpx; font-size: 28rpx; letter-spacing: 0; color: #76523a; }
+.home-feedback image { margin-right: 8rpx; }
 .cover { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 18rpx 36rpx 16rpx; }
 .masthead { margin: 16rpx 6rpx; }
 .date { font-size: 26rpx; background: #efe1ce; padding: 10rpx 14rpx; }

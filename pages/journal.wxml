@@ -1,6 +1,7 @@
 <view class="journal-nav" style="padding-top: {{navTop}}px">
   <view class="nav-line" style="height: {{navHeight}}px">
     <button class="nav-back" bindtap="goBack" aria-label="返回"><view class="chevron"></view></button>
+    <button wx:if="{{!feedbackPage && !busy && !panel}}" class="nav-feedback" bindtap="openFeedback">反馈</button>
     <text class="nav-name">{{navTitle}}</text>
   </view>
 </view>
